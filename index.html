@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<title>MEMEMAN Surfer v10 — $MEMEMAN $STONK</title>
+<title>MEMEMAN Surfer v11 — $MEMEMAN $STONK</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -26,10 +26,10 @@ html,body{height:100%;overflow:hidden;background:#2b1055;font-family:'Baloo 2','
 .overlay h1 .g{color:#4dff6a}.overlay p{font-family:Nunito,sans-serif;font-weight:800;margin:8px 0 16px;text-shadow:0 2px 6px #000}
 .bigbtn{font-family:inherit;font-size:26px;font-weight:800;color:#fff;background:linear-gradient(180deg,#5df06e,#1db954);border:3px solid #fff;border-radius:999px;padding:12px 46px;box-shadow:0 6px 0 #0d7a36,0 12px 24px rgba(0,0,0,.4);cursor:pointer}
 .bigbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #0d7a36}
-#menu{background-image:linear-gradient(180deg,rgba(20,10,50,.02) 35%,rgba(20,10,50,.82)),url('assets/poster.jpg?v=10');background-size:cover;background-position:center}
+#menu{background-image:linear-gradient(180deg,rgba(20,10,50,.02) 35%,rgba(20,10,50,.82)),url('assets/poster.jpg?v=11');background-size:cover;background-position:center}
 #over{display:none;background:rgba(20,10,50,.55)}
 
-#menu{justify-content:flex-start;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px calc(env(safe-area-inset-bottom,0px) + 16px);background-image:linear-gradient(180deg,rgba(10,20,60,.25),rgba(10,20,60,.05) 45%,rgba(10,20,60,.72)),url('assets/poster.jpg?v=10');background-size:cover;background-position:center 30%}
+#menu{justify-content:flex-start;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px calc(env(safe-area-inset-bottom,0px) + 16px);background-image:linear-gradient(180deg,rgba(10,20,60,.25),rgba(10,20,60,.05) 45%,rgba(10,20,60,.72)),url('assets/poster.jpg?v=11');background-size:cover;background-position:center 30%}
 .topbar{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .topbar .pill{font-size:clamp(14px,4vw,19px)}
 .gear{width:46px;height:46px;border-radius:14px;border:3px solid #fff;background:linear-gradient(180deg,#7dd7f5,#2ea8dd);font-size:22px;box-shadow:0 4px 0 rgba(0,0,0,.35)}
@@ -59,7 +59,7 @@ text-shadow:0 3px 0 #123,3px 0 0 #123,-3px 0 0 #123,0 -3px 0 #123,3px 3px 0 #123
 #reviveBtn{background:linear-gradient(180deg,#ffd43b,#f59f00);box-shadow:0 6px 0 #b45309,0 12px 24px rgba(0,0,0,.35);margin-bottom:12px}
 #reviveCount{font-size:15px;font-weight:900;color:#b45309;margin:2px 0 10px}
 /* --- Subway-style main menu --- */
-#menu{background-image:linear-gradient(180deg,rgba(255,150,80,.10),rgba(10,20,60,.05) 40%,rgba(10,20,60,.55)),url('assets/poster.jpg?v=10');justify-content:flex-start;overflow:hidden}
+#menu{background-image:linear-gradient(180deg,rgba(255,150,80,.10),rgba(10,20,60,.05) 40%,rgba(10,20,60,.55)),url('assets/poster.jpg?v=11');justify-content:flex-start;overflow:hidden}
 #menu .trackfloor{position:absolute;left:50%;bottom:-6%;width:130%;height:46%;transform:translateX(-50%) perspective(320px) rotateX(58deg);transform-origin:bottom;background:repeating-linear-gradient(90deg,transparent 0 31%,rgba(255,255,255,.75) 31% 32.4%,transparent 32.4% 64%,rgba(255,255,255,.75) 64% 65.4%,transparent 65.4%),repeating-linear-gradient(0deg,#6d4c41 0 26px,#8d6e63 26px 34px,#5d4037 34px 60px);opacity:.92;pointer-events:none}
 .menuTop{width:100%;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;z-index:3}
 .profile{display:flex;align-items:center;gap:8px;background:rgba(20,24,60,.78);border:3px solid #fff;border-radius:16px;padding:4px 12px 4px 4px;box-shadow:0 4px 0 rgba(0,0,0,.35);text-align:left}
@@ -90,7 +90,7 @@ text-shadow:0 3px 0 #123,3px 0 0 #123,-3px 0 0 #123,0 -3px 0 #123,3px 3px 0 #123
 </style></head><body>
 <div id="game"></div>
 <button id="pauseBtn" class="hud">⏸</button>
-<div id="scoreBox" class="hud"><span class="pill"><span id="mult">x1</span> ⭐ <span id="score">0</span></span><br><span class="pill" id="coinPill"><img class="coinIco" src="assets/coin.png?v=10" alt="coin"> <span id="coins">0</span> $STONK</span><br><span class="pill" id="distPill">📏 <span id="dist">0</span>m</span></div>
+<div id="scoreBox" class="hud"><span class="pill"><span id="mult">x1</span> ⭐ <span id="score">0</span></span><br><span class="pill" id="coinPill"><img class="coinIco" src="assets/coin.png?v=11" alt="coin"> <span id="coins">0</span> $STONK</span><br><span class="pill" id="distPill">📏 <span id="dist">0</span>m</span></div>
 <div id="lang"><button id="bID" class="on">ID</button><button id="bEN">EN</button></div>
 <div id="power" class="hud"></div><div id="toast"></div><div id="speedlines"></div><div id="missions"></div>
 <div id="ctrl"><div class="grp"><button data-a="left">⬅</button><button data-a="down">⬇</button></div><div class="grp"><button data-a="up">⬆</button><button data-a="right">➡</button></div></div>
@@ -98,9 +98,9 @@ text-shadow:0 3px 0 #123,3px 0 0 #123,-3px 0 0 #123,0 -3px 0 #123,3px 3px 0 #123
 <div id="menu" class="overlay">
 <div class="trackfloor"></div>
 <div class="menuTop">
- <div class="profile"><img src="assets/coin.png?v=10" alt="Meme Man"><div><div class="nm">MEME MAN</div><div class="lv">⭐ LEVEL 7 · STONK RUNNER</div><div class="lvbar"><i></i></div></div></div>
+ <div class="profile"><img src="assets/coin.png?v=11" alt="Meme Man"><div><div class="nm">MEME MAN</div><div class="lv">⭐ LEVEL 7 · STONK RUNNER</div><div class="lvbar"><i></i></div></div></div>
  <div class="counters">
-  <span class="counter"><img class="coinIco" src="assets/coin.png?v=10" alt="coin"> <span id="menuCoins">0</span> $STONK <button class="plus" data-plus="coins">+</button></span>
+  <span class="counter"><img class="coinIco" src="assets/coin.png?v=11" alt="coin"> <span id="menuCoins">0</span> $STONK <button class="plus" data-plus="coins">+</button></span>
   <span class="counter">🔑 <span id="menuKeys">3</span> <button class="plus" data-plus="keys">+</button></span>
  </div>
 </div>
@@ -116,7 +116,7 @@ text-shadow:0 3px 0 #123,3px 0 0 #123,-3px 0 0 #123,0 -3px 0 #123,3px 3px 0 #123
  <button class="sideBtn" data-menu="chars" style="background:linear-gradient(180deg,#b197fc,#7048e8)"><span class="ic">🦸</span><span data-i18n="chars">KARAKTER</span></button>
  <button class="sideBtn" data-menu="board" style="background:linear-gradient(180deg,#63e6be,#0ca678)"><span class="ic">🛹</span>BOARD</button>
 </div>
-<img class="heroimg" src="assets/back.png?v=10" alt="Meme Man">
+<img class="heroimg" src="assets/back.png?v=11" alt="Meme Man">
 <div class="chips"><span class="chip"><b>2014</b> A head appears</span><span class="chip"><b>2017</b> He gets a finance job</span><span class="chip"><b>2026</b> Enter stonkfun</span></div>
 <button class="bigbtn" id="startBtn">▶ MAIN</button>
 <p id="tag" style="margin:8px 0 0;z-index:2"></p>
@@ -284,66 +284,27 @@ for(var li=0;li<9;li++){[-1,1].forEach(function(side){var lp=makeLamp(side);lp.p
    puffM.position.set(cj*2.1-3,Math.random()*.8,0);puffM.scale.y=.55;cl.add(puffM)}
   cl.position.set(-55+Math.random()*110,17+Math.random()*11,-95-Math.random()*25);scene.add(cl);clouds.push(cl)}
 })();
-// player: ORIGINAL 3D model from primitives (sprite kept as fallback)
-var laneFrom=0,laneTo=0,laneT=1,camX=0,camY=4.9;var texA=new THREE.TextureLoader().load('assets/back1.png?v=10');var texB=new THREE.TextureLoader().load('assets/back2.png?v=10');var tex=texA;var frameT=0,frameFlip=false,anticip=0,landT=0,prevX=0;var dust=[];
-var player=new THREE.Group();player.position.set(0,1.45,0);scene.add(player);
-var spriteFallback=new THREE.Mesh(new THREE.PlaneGeometry(1.9,2.55),new THREE.MeshBasicMaterial({map:tex,transparent:true,alphaTest:.08}));
-spriteFallback.visible=false;player.add(spriteFallback);
+// player: high-quality painted sprite (original Meme Man art, back view, emblem cape)
+var laneFrom=0,laneTo=0,laneT=1,camX=0,camY=4.9;
+var texA=new THREE.TextureLoader().load('assets/back1.png?v=11');
+var texB=new THREE.TextureLoader().load('assets/back2.png?v=11');
+[texA,texB].forEach(function(t){t.anisotropy=8;if(THREE.sRGBEncoding!==undefined)t.encoding=THREE.sRGBEncoding});
+var frameT=0,frameFlip=false,anticip=0,landT=0,prevX=0;var dust=[];
+// Subway-portrait proportion: character ~1/3 of screen height, crisp and large
+var PW=2.05,PH=2.75;
+var player=new THREE.Group();player.position.set(0,1.38,0);scene.add(player);
+// soft teal outline glow behind sprite (slightly larger, additive, low opacity)
+var glowSprite=new THREE.Mesh(new THREE.PlaneGeometry(PW*1.07,PH*1.05),
+ new THREE.MeshBasicMaterial({map:texA,transparent:true,opacity:.38,color:0x63e6be,blending:THREE.AdditiveBlending,depthWrite:false,alphaTest:.02}));
+glowSprite.position.z=-.03;player.add(glowSprite);
+var sprite=new THREE.Mesh(new THREE.PlaneGeometry(PW,PH),
+ new THREE.MeshBasicMaterial({map:texA,transparent:true,alphaTest:.06}));
+player.add(sprite);
 var rig=null;
-function phong(c,shin,em){return new THREE.MeshPhongMaterial({color:c,shininess:shin||28,specular:0x334455,emissive:em||0x000000})}
-function part(geo,material,x,y,z,parent){var m=new THREE.Mesh(geo,material);m.position.set(x||0,y||0,z||0);m.castShadow=true;m.receiveShadow=true;(parent||player).add(m);return m}
-try{
- var suit=phong(0x16337a,42),suitD=phong(0x0e2560,36),skin=phong(0xf2c9a4,18),white=phong(0xf8f9fa,55),gold=phong(0xffc400,70,0x553a00);
- var body=new THREE.Group();player.add(body);
- // torso: tapered navy suit + belt + chest emblem (front, -z)
- var torso=part(new THREE.CylinderGeometry(.40,.30,.92,18),suit,0,.28,0,body);torso.scale.z=.72;
- var chest=part(new THREE.SphereGeometry(.42,18,14),suit,0,.66,0,body);chest.scale.set(1.12,.82,.72);
- part(new THREE.CylinderGeometry(.32,.34,.17,18),gold,0,-.20,0,body).scale.z=.74;
- var coinFaceTex=new THREE.TextureLoader().load('assets/coin.png?v=10');
- var chestBadge=part(new THREE.CircleGeometry(.20,24),new THREE.MeshBasicMaterial({map:coinFaceTex,transparent:true}),0,.52,-.315,body);
- chestBadge.rotation.y=Math.PI;
- // head: bald meme sphere, face texture on front (-z), ears
- var headG=new THREE.Group();headG.position.set(0,1.18,0);body.add(headG);
- var head=part(new THREE.SphereGeometry(.50,26,20),skin,0,0,0,headG);head.scale.set(.92,1.04,.96);
- var face=part(new THREE.CircleGeometry(.40,26),new THREE.MeshBasicMaterial({map:coinFaceTex,transparent:true}),0,.02,-.455,headG);
- face.rotation.y=Math.PI;face.scale.set(.9,1,1);
- [-1,1].forEach(function(sd){var ear=part(new THREE.SphereGeometry(.11,10,8),skin,sd*.46,-.03,0,headG);ear.scale.set(.55,1,.8)});
- // arms: shoulder groups -> upper arm, elbow group -> forearm + white glove
- function makeArm(sd){var sh=new THREE.Group();sh.position.set(sd*.50,.68,0);body.add(sh);
-  part(new THREE.SphereGeometry(.19,14,10),suit,0,0,0,sh);
-  var up=part(new THREE.CylinderGeometry(.145,.125,.52,12),suit,0,-.26,0,sh);
-  var el=new THREE.Group();el.position.set(0,-.52,0);sh.add(el);
-  part(new THREE.CylinderGeometry(.115,.10,.46,12),suitD,0,-.20,0,el);
-  part(new THREE.CylinderGeometry(.13,.15,.20,12),white,0,-.42,0,el); // glove cuff
-  var fist=part(new THREE.SphereGeometry(.15,12,10),white,0,-.58,0,el);fist.scale.set(1,1.15,1);
-  sh.rotation.z=sd*.16;return{sh:sh,el:el}}
- // legs: hip groups -> thigh, knee group -> shin + white boot
- function makeLeg(sd){var hip=new THREE.Group();hip.position.set(sd*.20,-.26,0);body.add(hip);
-  part(new THREE.CylinderGeometry(.17,.145,.52,12),suitD,0,-.26,0,hip);
-  var knee=new THREE.Group();knee.position.set(0,-.52,0);hip.add(knee);
-  part(new THREE.CylinderGeometry(.135,.115,.44,12),suit,0,-.20,0,knee);
-  part(new THREE.CylinderGeometry(.16,.18,.30,12),white,0,-.44,0,knee); // boot shaft
-  var foot=part(new THREE.BoxGeometry(.24,.15,.46),white,0,-.60,-.09,knee);foot.geometry.translate(0,0,0);
-  return{hip:hip,knee:knee}}
- var armL=makeArm(-1),armR=makeArm(1),legL=makeLeg(-1),legR=makeLeg(1);
- // cape: animated plane on back (+z, toward camera) with emblem texture
- var capeTex=makeTex(256,320,function(x,w,h){var g=x.createLinearGradient(0,0,0,h);
-  g.addColorStop(0,'#4dabf7');g.addColorStop(.6,'#2f7fe0');g.addColorStop(1,'#1864ab');x.fillStyle=g;x.fillRect(0,0,w,h);
-  x.strokeStyle='rgba(255,255,255,.28)';x.lineWidth=5;
-  for(var i=0;i<6;i++){x.beginPath();x.moveTo(20+i*44,0);x.bezierCurveTo(6+i*44,h*.35,36+i*44,h*.65,18+i*44,h);x.stroke()}
-  x.save();x.translate(w/2,h*.40);x.strokeStyle='#a5f3fc';x.lineWidth=11;x.shadowColor='#22d3ee';x.shadowBlur=16;
-  x.beginPath();x.moveTo(-58,-16);x.lineTo(0,-56);x.lineTo(58,-16);x.lineTo(0,58);x.closePath();x.stroke();
-  x.fillStyle='#a5f3fc';x.beginPath();x.ellipse(0,-20,30,15,0,0,Math.PI*2);x.fill();
-  x.beginPath();x.ellipse(0,14,28,14,0,0,Math.PI*2);x.fill();x.restore()});
- var capeGeo=new THREE.PlaneGeometry(1.18,1.62,10,12);
- var cape=new THREE.Mesh(capeGeo,new THREE.MeshPhongMaterial({map:capeTex,side:THREE.DoubleSide,shininess:36,specular:0x225577}));
- cape.position.set(0,.02,.34);cape.castShadow=true;body.add(cape);
- var capeBase=capeGeo.attributes.position.array.slice();
- // shoulder clasps
- [-1,1].forEach(function(sd){part(new THREE.SphereGeometry(.09,10,8),gold,sd*.34,.78,-.24,body)});
- rig={body:body,head:headG,armL:armL,armR:armR,legL:legL,legR:legR,cape:cape,capeBase:capeBase};
-}catch(err){rig=null;spriteFallback.visible=true}
-var shadow=new THREE.Mesh(new THREE.CircleGeometry(.75,20),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.32}));
+var shadowTex=makeTex(128,128,function(x,w,h){var g=x.createRadialGradient(64,64,4,64,64,62);
+ g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(.55,'rgba(0,0,0,.28)');g.addColorStop(1,'rgba(0,0,0,0)');
+ x.fillStyle=g;x.fillRect(0,0,w,h)});
+var shadow=new THREE.Mesh(new THREE.PlaneGeometry(2.0,1.15),new THREE.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false,opacity:.9}));
 shadow.rotation.x=-Math.PI/2;shadow.position.y=.04;scene.add(shadow);
 
 // bear chaser (start sequence) + hoverboard
@@ -418,7 +379,7 @@ function makeRamp(lane){var g=new THREE.Group();var geo=new THREE.BufferGeometry
  geo.setAttribute('position',new THREE.BufferAttribute(v,3));geo.computeVertexNormals();
  var m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:0x12b5a5,side:THREE.DoubleSide}));m.castShadow=true;g.add(m);
  g.position.x=LANES[lane];return{mesh:g,lane:lane,len:4.4,type:'ramp',counted:true}}
-var coinTex=new THREE.TextureLoader().load('assets/coin.png?v=10');
+var coinTex=new THREE.TextureLoader().load('assets/coin.png?v=11');
 var coinFaceGeo=new THREE.CircleGeometry(.38,28);
 var coinFaceMat=new THREE.MeshBasicMaterial({map:coinTex,transparent:true,side:THREE.DoubleSide});
 var coinRimGeo=new THREE.TorusGeometry(.38,.06,10,28);
@@ -473,7 +434,7 @@ function gameOver(){if(S.board>0){S.board=0;toast('🛹💥');sparkle(S.x,S.y+1.
  if(S.shield>0){S.shield=0;toast('🛡️');sparkle(S.x,S.y+1.2,0,14,0x74c0fc);clearNear();return}
  S.mode='over';var sc=Math.floor(S.score);if(sc>best){best=sc;localStorage.setItem('mm_best',best)}
  document.getElementById('overTitle').textContent=T('over');
- document.getElementById('overStats').innerHTML='⭐ '+T('score')+': <b>'+sc+'</b> · <img class="coinIco" src="assets/coin.png?v=10"> '+S.coins+' '+T('coins')+' · 📏 '+Math.floor(S.dist)+'m<br>💨 '+S.near+' · ⭐ '+T('best')+': '+best;
+ document.getElementById('overStats').innerHTML='⭐ '+T('score')+': <b>'+sc+'</b> · <img class="coinIco" src="assets/coin.png?v=11"> '+S.coins+' '+T('coins')+' · 📏 '+Math.floor(S.dist)+'m<br>💨 '+S.near+' · ⭐ '+T('best')+': '+best;
  document.getElementById('over').style.display='flex';applyLang();
  var canRevive=!S.revived&&keys>0;var left=5;
  document.getElementById('reviveBtn').style.display=canRevive?'':'none';
@@ -573,58 +534,19 @@ function frame(){requestAnimationFrame(frame);var dt=Math.min(clock.getDelta(),.
  var runPhase=S.time*(S.speed/12.5)*10.5;
  var running=S.mode=='play'&&grounded&&S.roll<=0;
  var bob=running?Math.abs(Math.sin(runPhase))*.085:0;
- player.position.set(S.x,S.y+1.28+bob,0);
+ player.position.set(S.x,S.y+1.38+bob,0);
  var lean=Math.max(-.10,Math.min(.10,(LANES[S.lane]-S.x)*-.06));
  player.rotation.z=S.roll>0?0:lean;
  player.rotation.y=lean*1.4;
  if(S.roll>0){var rp=1-S.roll/.5;player.rotation.x=-rp*Math.PI*2;player.position.y=S.y+.92}
  else player.rotation.x=S.vy>1?-.10:(S.vy<-4?.07:0);
- if(rig){
-  var sw=running?Math.sin(runPhase):0,sw2=running?Math.sin(runPhase+Math.PI):0;
-  var air=S.y>S.roof+.05;
-  if(S.roll>0){ // tuck tight
-   rig.legL.hip.rotation.x=-2.0;rig.legR.hip.rotation.x=-2.0;
-   rig.legL.knee.rotation.x=2.3;rig.legR.knee.rotation.x=2.3;
-   rig.armL.sh.rotation.x=-1.7;rig.armR.sh.rotation.x=-1.7;
-   rig.armL.el.rotation.x=-1.9;rig.armR.el.rotation.x=-1.9;
-   rig.body.rotation.x=.55;rig.head.rotation.x=.5;
-  }else if(air){ // jump: one leg tucked, other trailing, arms up
-   var rising=S.vy>0;
-   rig.legL.hip.rotation.x=rising?-.95:-.45;rig.legL.knee.rotation.x=rising?1.55:.8;
-   rig.legR.hip.rotation.x=rising?.55:.25;rig.legR.knee.rotation.x=rising?.55:1.05;
-   rig.armL.sh.rotation.x=rising?-2.35:-1.15;rig.armR.sh.rotation.x=rising?-1.55:-2.0;
-   rig.armL.el.rotation.x=-.55;rig.armR.el.rotation.x=-.85;
-   rig.body.rotation.x=rising?-.13:.10;rig.head.rotation.x=rising?-.12:.14;
-  }else if(running){ // articulated run cycle, arms opposite legs
-   rig.legL.hip.rotation.x=sw*.95;rig.legR.hip.rotation.x=sw2*.95;
-   rig.legL.knee.rotation.x=Math.max(.08,-sw2)*1.35+.12;
-   rig.legR.knee.rotation.x=Math.max(.08,-sw)*1.35+.12;
-   rig.armL.sh.rotation.x=sw2*.85;rig.armR.sh.rotation.x=sw*.85;
-   rig.armL.el.rotation.x=-1.05-Math.max(0,sw)*.35;
-   rig.armR.el.rotation.x=-1.05-Math.max(0,sw2)*.35;
-   rig.body.rotation.x=.13+Math.abs(Math.sin(runPhase))*.035;
-   rig.body.rotation.y=sw*.10;rig.head.rotation.x=-.08;rig.head.rotation.y=sw*.05;
-  }else{ // idle/menu breathing
-   var br=Math.sin(S.time*2.2)*.045;
-   rig.legL.hip.rotation.x=br;rig.legR.hip.rotation.x=-br;
-   rig.legL.knee.rotation.x=.08;rig.legR.knee.rotation.x=.08;
-   rig.armL.sh.rotation.x=-br*1.4;rig.armR.sh.rotation.x=br*1.4;
-   rig.armL.el.rotation.x=-.28;rig.armR.el.rotation.x=-.28;
-   rig.body.rotation.x=.02;rig.body.rotation.y=Math.sin(S.time*.8)*.06;rig.head.rotation.y=Math.sin(S.time*.8)*.1;
-  }
-  // cape wave: vertices ripple, more flare with speed / air / roll
-  var pos=rig.cape.geometry.attributes.position,base=rig.capeBase;
-  var flare=.16+(S.mode=='play'?Math.min(.34,S.speed*.011):.05)+(air?.22:0)+(S.roll>0?.3:0);
-  for(var vi=0;vi<pos.count;vi++){var bx=base[vi*3],by=base[vi*3+1];
-   var down=(0.81-by)/1.62; // 0 top -> 1 bottom
-   pos.array[vi*3]=bx*(1+down*.22)+Math.sin(S.time*7+by*4)*.035*down;
-   pos.array[vi*3+1]=by+Math.sin(S.time*9+bx*5)*.03*down;
-   pos.array[vi*3+2]=down*flare+Math.sin(S.time*11+bx*6+by*5)*.085*down;}
-  pos.needsUpdate=true;rig.cape.geometry.computeVertexNormals();
-  rig.cape.rotation.x=.10+flare*.55;
- }else if(running){ // sprite fallback frames
-  frameT+=dt*(S.speed/12.5);if(frameT>=.125){frameT=0;frameFlip=!frameFlip;spriteFallback.material.map=frameFlip?texB:texA;spriteFallback.material.needsUpdate=true}
- }
+ // painted sprite: alternate run frames tied to speed; freeze frame in air/roll
+ if(running){frameT+=dt*(S.speed/12.5);
+  if(frameT>=.115){frameT=0;frameFlip=!frameFlip;
+   sprite.material.map=frameFlip?texB:texA;sprite.material.needsUpdate=true;
+   glowSprite.material.map=sprite.material.map;glowSprite.material.needsUpdate=true}}
+ sprite.rotation.z=S.roll>0?0:lean*.55;
+ glowSprite.material.opacity=S.roll>0?.55:.36;
  var sx=1,sy=1;
  if(S.roll>0){sx=1.28;sy=.68} // cape flare
  else if(anticip>0){sx=1.14;sy=.8} // anticipation squash
@@ -635,7 +557,7 @@ function frame(){requestAnimationFrame(frame);var dt=Math.min(clock.getDelta(),.
  player.scale.set(sx,sy,1);
  dust.forEach(function(d){if(d.life>0){d.life-=dt;d.m.position.x+=d.vx*dt;d.m.position.y+=d.vy*dt;d.m.position.z+=dt*3;var sc=1+(0.7-d.life)*2;d.m.scale.set(sc,sc,1);d.m.material.opacity=Math.max(0,d.life)*.55;if(d.life<=0)d.m.visible=false}});
  shadow.position.x=S.x;shadow.position.y=(S.roof>0?3.16:.04);
- var shs=Math.max(.3,1-(S.y-S.roof)*.2);shadow.scale.set(shs,shs,1);shadow.material.opacity=.34*shs;
+ var shs=Math.max(.3,1-(S.y-S.roof)*.2);shadow.scale.set(shs,shs,1);shadow.material.opacity=.95*shs;
  camX+=(S.x*.42-camX)*Math.min(1,dt*5);camY+=((4.9+S.y*.24)-camY)*Math.min(1,dt*4);camera.position.x=camX;camera.position.y=camY;camera.lookAt(camX*1.35,1.5+S.y*.22,-12);var tf=58+Math.max(0,(S.speed-14))*.55;if(Math.abs(camera.fov-tf)>.05){camera.fov+=(tf-camera.fov)*Math.min(1,dt*2);camera.updateProjectionMatrix()}
  sparkles.forEach(function(d){if(d.life>0){d.life-=dt;d.m.position.x+=d.vx*dt;d.m.position.y+=d.vy*dt;d.m.position.z+=d.vz*dt+S.speed*dt*.35;
   var ss=.6+(0.7-d.life)*1.6;d.m.scale.set(ss,ss,1);d.m.material.opacity=Math.max(0,d.life)*1.5;if(d.life<=0)d.m.visible=false}});
@@ -651,5 +573,5 @@ function frame(){requestAnimationFrame(frame);var dt=Math.min(clock.getDelta(),.
  renderer.render(scene,camera);
 }
 applyLang();reset();S.mode='menu';frame();
-window.__MM={rig:rig,player:player,S:S,collides:collides,act:act,start:start,spawnPattern:spawnPattern};
+window.__MM={sprite:sprite,player:player,S:S,collides:collides,act:act,start:start,spawnPattern:spawnPattern};
 </script></body></html>
