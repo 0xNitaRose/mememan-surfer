@@ -43,7 +43,7 @@ let W=0,H=0;function rs(){const r=cv.parentElement.getBoundingClientRect();W=cv.
 const T={id:{sub:'Hold $MEMEMAN · Earn $STONK 📈',how:'Geser / tombol panah: pindah jalur · atas lompat · bawah berguling. Kumpulkan $STONK, hindari kereta!',play:'▶ Main',again:'▶ Main Lagi',best:'Skor terbaik: ',over:'STONK BERHENTI! 📉',wm:'Dibuat oleh @0xNitaRose'},
 en:{sub:'Hold $MEMEMAN · Earn $STONK 📈',how:'Swipe / arrow keys: switch lanes · up to jump · down to roll. Collect $STONK, dodge the trains!',play:'▶ Play',again:'▶ Play Again',best:'Best score: ',over:'STONK STOPPED! 📉',wm:'Made by @0xNitaRose'}};
 let lang=localStorage.getItem('mm_lang')||'id';
-const hero=new Image();hero.src='assets/mememan.jpg';
+const SPR={};for(const n of['run','jump','roll','stand']){SPR[n]=new Image();SPR[n].src='assets/'+n+'.png'}
 const poster=new Image();poster.src='assets/poster.jpg';
 let state='menu',lane=1,laneX=1,py=0,vy=0,roll=0,score=0,dist=0,coins=0,speed=0,t=0,spawnT=0,items=[],magnet=0,shield=0,doubleT=0,shake=0;
 let best=+localStorage.getItem('mm_best')||0;
@@ -142,18 +142,28 @@ function draw(){ctx.save();if(shake>0){ctx.translate((Math.random()-.5)*shake,(M
    ctx.fillStyle='#06351f';ctx.font=`800 ${30*s}px Baloo 2`;ctx.textAlign='center';ctx.fillText('$STONK',p.x,y+h*.52);
    ctx.fillStyle='#ffd93c';ctx.beginPath();ctx.arc(x+w*.22,y+h*.82,13*s,0,7);ctx.arc(x+w*.78,y+h*.82,13*s,0,7);ctx.fill();
    ctx.fillStyle='#ff5252';ctx.font=`800 ${19*s}px Baloo 2`;ctx.fillText('BEAR EXPRESS',p.x,y+h*.66)}}
- // player
- const pp=proj(laneX,2),bob=state==='play'&&py===0?Math.abs(Math.sin(t*11))*7:0;
- const pw=118,ph=roll>0?86:138,px=pp.x-pw/2,pyy=H*.965-ph-py-bob;
- ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(pp.x,H*.972,pw*.42*(1-py/260),12,0,0,7);ctx.fill();
- ctx.save();ctx.translate(pp.x,pyy+ph/2);ctx.rotate((lane-laneX)*.16);ctx.scale(1,roll>0?.78:1);
+ // player — animated transparent sprites
+ const pp=proj(laneX,2);
+ const pose=state!=='play'?'stand':(py>4?'jump':(roll>0?'roll':'run'));
+ const img=SPR[pose];
+ const bob=pose==='run'?Math.abs(Math.sin(t*12))*9:0;
+ const ph=pose==='roll'?150:196, pw=ph*(img&&img.naturalWidth?img.naturalWidth/img.naturalHeight:0.8);
+ const baseY=H*.975-py-bob;
+ ctx.fillStyle='rgba(0,0,0,.45)';ctx.beginPath();ctx.ellipse(pp.x,H*.982,Math.max(24,pw*.34*(1-py/300)),12,0,0,7);ctx.fill();
+ ctx.save();ctx.translate(pp.x,baseY-ph/2);
+ let rot=(lane-laneX)*.18;
+ if(pose==='run')rot+=Math.sin(t*12)*.05;
+ if(pose==='jump')rot+=-.10;
+ if(pose==='roll')rot+=(22-roll)*.55;
+ ctx.rotate(rot);
+ const sq=pose==='run'?1+Math.sin(t*12)*.03:1;
+ ctx.scale(2-sq,sq);
  if(shield>0){ctx.strokeStyle='#2ee6c8';ctx.lineWidth=4;ctx.shadowColor='#2ee6c8';ctx.shadowBlur=18;
-  ctx.beginPath();ctx.arc(0,0,ph*.62,0,7);ctx.stroke();ctx.shadowBlur=0}
- ctx.shadowColor='#7CFC00';ctx.shadowBlur=24;rr(-pw/2,-ph/2,pw,ph,26);ctx.fillStyle='#06351f';ctx.fill();ctx.shadowBlur=0;
- ctx.save();rr(-pw/2,-ph/2,pw,ph,26);ctx.clip();
- if(hero.complete&&hero.naturalWidth)ctx.drawImage(hero,hero.naturalWidth*.06,0,hero.naturalWidth*.55,hero.naturalHeight,-pw/2,-ph/2,pw,ph);
- else{ctx.font='72px serif';ctx.textAlign='center';ctx.fillText('🦸',0,26)}
- ctx.restore();ctx.strokeStyle='#b6ff3c';ctx.lineWidth=3;rr(-pw/2,-ph/2,pw,ph,26);ctx.stroke();ctx.restore();
+  ctx.beginPath();ctx.arc(0,0,ph*.58,0,7);ctx.stroke();ctx.shadowBlur=0}
+ ctx.shadowColor='rgba(124,252,0,.8)';ctx.shadowBlur=22;
+ if(img&&img.complete&&img.naturalWidth)ctx.drawImage(img,-pw/2,-ph/2,pw,ph);
+ else{ctx.font='90px serif';ctx.textAlign='center';ctx.fillText('🦸',0,30)}
+ ctx.restore();
  if(state==='menu'&&poster.complete&&poster.naturalWidth){ctx.globalAlpha=.55;ctx.drawImage(poster,0,0,W,H);ctx.globalAlpha=1}
  ctx.restore()}
 let last=performance.now();
