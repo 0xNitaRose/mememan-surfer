@@ -28,10 +28,10 @@ html,body{height:100%;overflow:hidden;background:#2b1055;font-family:'Fredoka','
 .overlay h1 .g{color:#4dff6a}.overlay p{font-family:Nunito,sans-serif;font-weight:800;margin:8px 0 16px;text-shadow:0 2px 6px #000}
 .bigbtn{font-family:inherit;font-size:26px;font-weight:800;color:#fff;background:linear-gradient(180deg,#5df06e,#1db954);border:3px solid #fff;border-radius:999px;padding:12px 46px;box-shadow:0 6px 0 #0d7a36,0 12px 24px rgba(0,0,0,.4);cursor:pointer}
 .bigbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #0d7a36}
-#menu{background-image:linear-gradient(180deg,rgba(20,10,50,.02) 35%,rgba(20,10,50,.82)),url('assets/poster.jpg?v=35');background-size:cover;background-position:center}
+#menu{background-image:linear-gradient(180deg,rgba(20,10,50,.02) 35%,rgba(20,10,50,.82)),url('assets/poster.jpg?v=36');background-size:cover;background-position:center}
 #over{display:none;background:rgba(20,10,50,.55)}
 
-#menu{justify-content:flex-start;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px calc(env(safe-area-inset-bottom,0px) + 16px);background-image:linear-gradient(180deg,rgba(10,20,60,.25),rgba(10,20,60,.05) 45%,rgba(10,20,60,.72)),url('assets/poster.jpg?v=35');background-size:cover;background-position:center 30%}
+#menu{justify-content:flex-start;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px calc(env(safe-area-inset-bottom,0px) + 16px);background-image:linear-gradient(180deg,rgba(10,20,60,.25),rgba(10,20,60,.05) 45%,rgba(10,20,60,.72)),url('assets/poster.jpg?v=36');background-size:cover;background-position:center 30%}
 .topbar{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .topbar .pill{font-size:clamp(14px,4vw,19px)}
 .gear{width:46px;height:46px;border-radius:14px;border:3px solid #fff;background:linear-gradient(180deg,#7dd7f5,#2ea8dd);font-size:22px;box-shadow:0 4px 0 rgba(0,0,0,.35)}
@@ -91,7 +91,7 @@ text-shadow:0 3px 0 #0e7490,0 6px 0 #155e75,0 10px 0 rgba(13,122,54,.9),0 16px 3
 </style></head><body>
 <div id="game"></div>
 <button id="pauseBtn" class="hud">⏸</button>
-<div id="scoreBox" class="hud"><span class="pill"><span id="mult">x1</span> ⭐ <span id="score">0</span></span><br><span class="pill" id="coinPill"><img class="coinIco" src="assets/coin.png?v=35" alt="coin"> <span id="coins">0</span> $MEMEMAN</span></div>
+<div id="scoreBox" class="hud"><span class="pill"><span id="mult">x1</span> ⭐ <span id="score">0</span></span><br><span class="pill" id="coinPill"><img class="coinIco" src="assets/coin.png?v=36" alt="coin"> <span id="coins">0</span> $MEMEMAN</span></div>
 <button id="musicBtn" aria-label="music on/off">🔊</button>
 <div id="lang"><button id="bID" class="on">ID</button><button id="bEN">EN</button></div>
 <div id="power" class="hud"></div><div id="toast"></div>
@@ -99,9 +99,9 @@ text-shadow:0 3px 0 #0e7490,0 6px 0 #155e75,0 10px 0 rgba(13,122,54,.9),0 16px 3
 <a id="wm" href="https://x.com/0xNitaRose" target="_blank" rel="noopener">Dibuat oleh @0xNitaRose · mememan.meme</a>
 <div id="menu" class="overlay">
 <div class="mtop">
- <div class="profile"><img src="assets/coin.png?v=35" alt="Meme Man"><div><div class="pname">MEMEMAN</div><div class="plevel">⭐ LEVEL 7 · $MEMEMAN $0.0<sub>3</sub>39 <span style="color:#4dff6a">▲ +46.75%</span></div><div class="xpbar"><i></i></div></div></div>
+ <div class="profile"><img src="assets/coin.png?v=36" alt="Meme Man"><div><div class="pname">MEMEMAN</div><div class="plevel">⭐ LEVEL 7 · $MEMEMAN $0.0<sub>3</sub>39 <span style="color:#4dff6a">▲ +46.75%</span></div><div class="xpbar"><i></i></div></div></div>
  <div class="counters">
-  <span class="counter"><img src="assets/coin.png?v=35" alt="coin"> 12,450 $MEMEMAN <button class="plus" aria-label="add coins">+</button></span>
+  <span class="counter"><img src="assets/coin.png?v=36" alt="coin"> 12,450 $MEMEMAN <button class="plus" aria-label="add coins">+</button></span>
   <span class="counter">🔑 3 <button class="plus" aria-label="add keys">+</button></span>
  </div>
 </div>
@@ -340,7 +340,7 @@ for(var pi=0;pi<22;pi++){[-1,1].forEach(function(side){
  var pr=pi%3==0?makeLamp(side):(pi%3==1?makeBench(side):makeSignPost(side,SIGNS[pi%SIGNS.length]));
  pr.position.z=4-pi*7.2-(side>0?3.4:0);scene.add(pr);props.push(pr)});}
 // player sprite (from behind)
-var laneFrom=0,laneTo=0,laneT=1,camX=0,camY=4.2;var texA=new THREE.TextureLoader().load('assets/back1.png?v=35');var texB=new THREE.TextureLoader().load('assets/back2.png?v=35');var tex=texA;var frameT=0,frameFlip=false,anticip=0,landT=0,prevX=0;var dust=[];
+var laneFrom=0,laneTo=0,laneT=1,camX=0,camY=4.2;var texA=new THREE.TextureLoader().load('assets/back1.png?v=36');var texB=new THREE.TextureLoader().load('assets/back2.png?v=36');var tex=texA;var frameT=0,frameFlip=false,anticip=0,landT=0,prevX=0;var dust=[];
 var player=new THREE.Mesh(new THREE.PlaneGeometry(2.15,2.9),new THREE.MeshBasicMaterial({map:tex,transparent:true,alphaTest:.08}));
 player.position.set(0,1.45,0);scene.add(player);
 var shadow=new THREE.Mesh(new THREE.CircleGeometry(.98,24),new THREE.MeshBasicMaterial({color:0x06130c,transparent:true,opacity:.52}));
@@ -365,7 +365,7 @@ function glbNormalize(mesh,tw,th,tl){
   g.userData.baseLen=tl;return g;
 }
 if(THREE.GLTFLoader){
-  new THREE.GLTFLoader().load('assets/subway-assets.glb?v=35',function(gltf){
+  new THREE.GLTFLoader().load('assets/subway-assets.glb?v=36',function(gltf){
     try{
       gltf.scene.updateMatrixWorld(true);
       var meshes=[];gltf.scene.traverse(function(o){if(o.isMesh)meshes.push(o)});
@@ -380,7 +380,7 @@ if(THREE.GLTFLoader){
 }
 
 // --- Rigged animated character (Neon Runner, CC-BY Guso) recolored MEMEMAN ---
-var hero=null,heroMixer=null,heroActions={},heroState='',jumpAir=-1;
+var hero=null,heroMixer=null,heroActions={},heroState='',jumpAir=-1,flyPose=0;
 var JUMP_DUR=2*11/27; // vy=11, gravity=27 -> full parabola airtime
 function heroPlay(name,once,ts){if(!heroMixer||heroState===name||!heroActions[name])return;
   var prev=heroActions[heroState],a=heroActions[name];
@@ -428,11 +428,11 @@ function buildCape(hero){
       new THREE.MeshPhongMaterial({color:0xffc400,shininess:80,specular:0xffffff}));
     clasp.position.set(cx,1.48,-.14);capeGroup.add(clasp);hero.userData.capeClasps.push(clasp);});
   hero.add(capeGroup);
-  hero.userData.cape=capeGroup;hero.userData.capeMesh=cape;
+  hero.userData.cape=capeGroup;hero.userData.capeMesh=cape;hero.userData.capeTex=capeTex;
   hero.userData.capeBase=capeGeo.attributes.position.array.slice();
 }
 if(THREE.GLTFLoader){
-  new THREE.GLTFLoader().load('assets/neon-runner.glb?v=35',function(gltf){
+  new THREE.GLTFLoader().load('assets/neon-runner.glb?v=36',function(gltf){
     try{
       hero=new THREE.Group();
       var wrap=new THREE.Group();wrap.add(gltf.scene);hero.add(wrap);
@@ -491,7 +491,15 @@ if(THREE.GLTFLoader){
         if(n==='DEFforearmL')bones.faL=o;
         if(n==='DEFforearmR')bones.faR=o;
         if(n==='DEFhandL')bones.handL=o;
-        if(n==='DEFhandR')bones.handR=o;});
+        if(n==='DEFhandR')bones.handR=o;
+        if(n==='DEFthighL')bones.thighL=o;
+        if(n==='DEFthighR')bones.thighR=o;
+        if(n==='DEFshinL')bones.shinL=o;
+        if(n==='DEFshinR')bones.shinR=o;
+        if(n==='DEFfootL')bones.footL=o;
+        if(n==='DEFfootR')bones.footR=o;
+        if(n==='DEFneck')bones.neck=o;
+        if(n==='DEFhead')bones.head=o;});
       console.log('cape bones',Object.keys(bones).join(','));
       hero.userData.bones=bones;
       hero.updateMatrixWorld(true);
@@ -606,7 +614,7 @@ function makeRamp(lane){var g=new THREE.Group();var geo=new THREE.BufferGeometry
  geo.setAttribute('position',new THREE.BufferAttribute(v,3));geo.computeVertexNormals();
  var m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:0x12b5a5,side:THREE.DoubleSide}));m.castShadow=true;g.add(m);
  g.position.x=LANES[lane];return{mesh:g,lane:lane,len:4.4,type:'ramp'}}
-var coinTex=new THREE.TextureLoader().load('assets/coin.png?v=35');
+var coinTex=new THREE.TextureLoader().load('assets/coin.png?v=36');
 var coinFaceGeo=new THREE.CircleGeometry(.4,28);
 var coinFaceMat=new THREE.MeshBasicMaterial({map:coinTex,transparent:true,side:THREE.DoubleSide});
 var coinRimGeo=new THREE.TorusGeometry(.4,.065,10,28);
@@ -633,12 +641,6 @@ function addPower(lane,z,kind){var p=kind?[null,kind]:POWERS[Math.floor(Math.ran
  var ring=new THREE.Mesh(new THREE.TorusGeometry(.82,.07,10,36),new THREE.MeshBasicMaterial({color:p[1]=='jetpack'?0xff4757:0xffc400}));
  ring.rotation.x=Math.PI/2.4;g.add(ring);g.userData.ring=ring;
  g.position.set(LANES[lane],1.55,z);scene.add(g);powers.push({mesh:g,kind:p[1],lane:lane,baseY:1.55})}
-var jetGroup=new THREE.Group();jetGroup.visible=false;scene.add(jetGroup);
-[-.34,.34].forEach(function(x){var tank=new THREE.Mesh(new THREE.CylinderGeometry(.17,.19,.85,14),new THREE.MeshLambertMaterial({color:0xe11d48}));tank.position.set(x,1.15,.34);jetGroup.add(tank);
- var cap=new THREE.Mesh(new THREE.SphereGeometry(.17,14,10),new THREE.MeshLambertMaterial({color:0xf8fafc}));cap.position.set(x,1.58,.34);jetGroup.add(cap)});
-var jetFlames=[];
-[-.34,.34].forEach(function(x){var f=new THREE.Mesh(new THREE.ConeGeometry(.2,.95,14),new THREE.MeshBasicMaterial({color:0xff8a00,transparent:true,opacity:.92}));f.rotation.x=Math.PI;f.position.set(x,.35,.34);jetGroup.add(f);jetFlames.push(f);
- var core=new THREE.Mesh(new THREE.ConeGeometry(.1,.6,12),new THREE.MeshBasicMaterial({color:0xffe14d,transparent:true,opacity:.95}));core.rotation.x=Math.PI;core.position.set(x,.48,.34);jetGroup.add(core);jetFlames.push(core)});
 function spawnPattern(){var z=-88;var free=Math.floor(Math.random()*3);var r=Math.random();
  if(r<.5){ // trains with ramp on one, gap lane free
    for(var l=0;l<3;l++)if(l!==free){var t=makeTrain(l,13+Math.random()*8);t.mesh.position.z=z-t.len/2;scene.add(t.mesh);obstacles.push(t);
@@ -653,13 +655,13 @@ function spawnPattern(){var z=-88;var free=Math.floor(Math.random()*3);var r=Mat
 function toast(t){var e=document.getElementById('toast');e.textContent=t;e.style.opacity=1;setTimeout(function(){e.style.opacity=0},1100)}
 function reset(){obstacles.forEach(function(o){scene.remove(o.mesh)});coinsArr.forEach(function(c){scene.remove(c)});powers.forEach(function(p){scene.remove(p.mesh)});
  obstacles=[];coinsArr=[];powers=[];
- S.lane=1;S.x=0;laneFrom=0;laneTo=0;laneT=1;camX=0;S.y=0;S.vy=0;S.roll=0;S.roof=0;S.speed=14;S.score=0;S.coins=0;S.dist=0;S.mult=1;S.shield=0;S.magnet=0;S.double=0;S.jetpack=0;jetGroup.visible=false;S.spawnT=1.2;
+ S.lane=1;S.x=0;laneFrom=0;laneTo=0;laneT=1;camX=0;S.y=0;S.vy=0;S.roll=0;S.roof=0;S.speed=14;S.score=0;S.coins=0;S.dist=0;S.mult=1;S.shield=0;S.magnet=0;S.double=0;S.jetpack=0;flyPose=0;S.spawnT=1.2;
  coinLine(1,-22,10,1);coinArc(0,-38);addPower(1,-56,'jetpack');coinLine(2,-68,8,1);addPower(0,-86,'magnet');updateHUD()}
 function start(){reset();S.mode='play';document.getElementById('menu').style.display='none';document.getElementById('over').style.display='none'}
 function gameOver(){if(S.shield>0){S.shield=0;toast('🛡️');obstacles=obstacles.filter(function(o){if(Math.abs(o.mesh.position.z)<7){scene.remove(o.mesh);return false}return true});return}
  S.mode='over';var sc=Math.floor(S.score);if(sc>best){best=sc;localStorage.setItem('mm_best',best)}
  document.getElementById('overTitle').textContent=T('over');
- document.getElementById('overStats').innerHTML='⭐ '+T('score')+': <b>'+sc+'</b> · <img class="coinIco" src="assets/coin.png?v=35"> '+S.coins+' '+T('coins')+' · 📏 '+Math.floor(S.dist)+'m<br>⭐ '+T('best')+': '+best;
+ document.getElementById('overStats').innerHTML='⭐ '+T('score')+': <b>'+sc+'</b> · <img class="coinIco" src="assets/coin.png?v=36"> '+S.coins+' '+T('coins')+' · 📏 '+Math.floor(S.dist)+'m<br>⭐ '+T('best')+': '+best;
  document.getElementById('over').style.display='flex';applyLang()}
 function updateHUD(){document.getElementById('score').textContent=Math.floor(S.score);
  document.getElementById('coins').textContent=S.coins;document.getElementById('mult').textContent='x'+S.mult;
@@ -689,7 +691,7 @@ function updateCape(dt){
   var pos=mesh.geometry.attributes.position;
   var instVel=dt>0?(S.x-prevHeroX)/dt:0;prevHeroX=S.x;
   capeVelX+=(Math.max(-8,Math.min(8,instVel))-capeVelX)*Math.min(1,dt*7);
-  var flow=S.mode=='play'?Math.max(.8,S.speed/13):.5;
+  var flow=(S.mode=='play'?Math.max(.8,S.speed/13):.5)*(1+flyPose*1.5);
   var air=S.vy>1?.35:(S.vy<-2?-.25:0);
   var roll=S.roll>0?1:0;
   // Anchor points ON the arms: blend upper-arm joint -> elbow (35%) so the
@@ -708,6 +710,13 @@ function updateCape(dt){
       return out;}
     anchor(bones.uaL,bones.faL,bones.handL,aL);
     anchor(bones.uaR,bones.faR,bones.handR,aR);
+    if(flyPose>0&&bones.shL&&bones.shR){
+      // In Superman flight the cape stays pinned across both shoulders,
+      // even though one arm reaches forward and the other trails back.
+      [[bones.shL,aL],[bones.shR,aR]].forEach(function(pr){
+        var sp=new THREE.Vector3();pr[0].getWorldPosition(sp);hero.worldToLocal(sp);
+        sp.z-=.06;sp.y+=.1;sp.x*=.72;pr[1].lerp(sp,flyPose*.88);});
+    }
     if(aL.x>aR.x){var sw=aL;aL=aR;aR=sw;}
   }
   var mid=aL.clone().add(aR).multiplyScalar(.5);
@@ -722,19 +731,52 @@ function updateCape(dt){
     // top row (t=0) exactly on the arm-anchor line; influence decays down cloth
     var ax=aL.x+(aR.x-aL.x)*u, ay=aL.y+(aR.y-aL.y)*u, az=aL.z+(aR.z-aL.z)*u;
     var follow=Math.pow(1-t,1.35); // strong near shoulders, cloth lag below
-    var wave=Math.sin(S.time*(9+flow*6)-t*8.5+bx*3.6)*.13*t;
-    var wave2=Math.sin(S.time*(15+flow*5)-t*13-bx*6)*.055*t;
-    var sway=(aL.y-aR.y)*1.6*t; // arm-swing twist propagates down the cape
+    var wave=Math.sin(S.time*(9+flow*6)-t*8.5+bx*3.6)*.13*t*(1+flyPose*.6);
+    var wave2=Math.sin(S.time*(15+flow*5)-t*13-bx*6)*.055*t*(1+flyPose*.6);
+    var sway=(aL.y-aR.y)*1.6*t*(1-flyPose*.85); // arm-swing twist propagates down the cape
     pos.setXYZ(i,
-      ax*(0.25+0.75*follow)+bx*(1+roll*.3*t)*(1-follow*.55)
+      ax*(0.25+0.75*follow)+bx*(1+roll*.3*t-flyPose*.28*t)*(1-follow*.55)
         -capeVelX*.085*t*t+Math.sin(S.time*8-t*6)*.045*t+sway*.35,
-      ay*follow+(mid.y-.72*t)*(1-follow)
+      ay*follow+(mid.y-.72*t*(1+flyPose*.35))*(1-follow)
         +Math.sin(S.time*(10+flow*5)-t*7+bx*2.5)*.07*t*t+(roll?.16*t:0),
-      az*follow+(-.08)*(1-follow)-(.03+.2*t*t)*flow+wave*.7+wave2*.7-air*.22*t
+      az*follow+(-.08-flyPose*.1)*(1-follow)-(.03+.2*t*t)*flow*(1-flyPose*.75)+wave*.7+wave2*.7-air*.22*t
         +(az+.08)*t*.55);
   }
   pos.needsUpdate=true;mesh.geometry.computeVertexNormals();
   hero.userData.cape.position.set(0,0,0);hero.userData.cape.quaternion.identity();
+}
+// Aim a limb bone so its child points along a desired WORLD direction.
+// Used for the Superman flight pose on top of the Idle clip.
+function aimBone(bone,child,dx,dy,dz,amt){
+  if(!bone||!child||amt<=0)return;
+  hero.updateMatrixWorld(true);
+  var bp=new THREE.Vector3(),cp=new THREE.Vector3();
+  bone.getWorldPosition(bp);child.getWorldPosition(cp);
+  var cur=cp.sub(bp);if(cur.lengthSq()<1e-8)return;cur.normalize();
+  var dir=new THREE.Vector3(dx,dy,dz).normalize();
+  var q=new THREE.Quaternion().setFromUnitVectors(cur,dir);
+  var pq=new THREE.Quaternion();bone.parent.getWorldQuaternion(pq);
+  var target=pq.clone().invert().multiply(q).multiply(pq).multiply(bone.quaternion);
+  bone.quaternion.slerp(target,Math.min(1,amt));
+  hero.updateMatrixWorld(true);
+}
+function supermanPose(amt){
+  if(!hero||amt<=0)return;
+  var b=hero.userData.bones;if(!b)return;
+  var t=S.time,sw=Math.sin(t*7),sw2=Math.sin(t*7+Math.PI);
+  // head up, looking forward like Superman
+  aimBone(b.neck,b.head,0,.62,-.78,amt);
+  // right arm straight forward (fist leading), slight bob
+  aimBone(b.uaR,b.faR,.38,.12+sw*.045,-1,amt);
+  aimBone(b.faR,b.handR,.2,.14+sw*.04,-1,amt);
+  // left arm trailing back along the body, hand by the hip
+  aimBone(b.uaL,b.faL,-.48,-.04+sw2*.04,1,amt);
+  aimBone(b.faL,b.handL,-.16,-.1+sw2*.035,1,amt);
+  // legs straight back together, toes pointed, tiny alternating flutter
+  aimBone(b.thighR,b.shinR,.07,-.02+sw*.035,1,amt);
+  aimBone(b.shinR,b.footR,.05,-.05+sw*.03,1,amt);
+  aimBone(b.thighL,b.shinL,-.07,-.02+sw2*.035,1,amt);
+  aimBone(b.shinL,b.footL,-.05,-.05+sw2*.03,1,amt);
 }
 var clock=new THREE.Clock();
 function frame(){requestAnimationFrame(frame);var dt=Math.min(clock.getDelta(),.05);S.time+=dt;
@@ -783,7 +825,7 @@ function frame(){requestAnimationFrame(frame);var dt=Math.min(clock.getDelta(),.
    if(dz>11){scene.remove(c);return false}return true});
   powers.forEach(function(p){p.mesh.position.z+=S.speed*dt;p.mesh.position.y=p.baseY+Math.sin(S.time*5+p.lane)*.16;if(p.mesh.userData.ring)p.mesh.userData.ring.rotation.z+=dt*3});
   powers=powers.filter(function(p){if(Math.abs(p.mesh.position.z)<.95&&Math.abs(S.x-LANES[p.lane])<1.05&&S.jetpack<=0){
-     if(p.kind=='shield')S.shield=1;else if(p.kind=='jetpack'){S.jetpack=7;S.roll=0;airCoinTrail();toast('🚀 JETPACK!')}else if(p.kind=='magnet'){S.magnet=10;toast('🧲 MAGNET!')}else{S.double=9;toast('✖️2')}
+     if(p.kind=='shield')S.shield=1;else if(p.kind=='jetpack'){S.jetpack=7;S.roll=0;airCoinTrail();toast('🚀 TERBANG!')}else if(p.kind=='magnet'){S.magnet=10;toast('🧲 MAGNET!')}else{S.double=9;toast('✖️2')}
      scene.remove(p.mesh);return false}
    if(p.mesh.position.z>11){scene.remove(p.mesh);return false}return true});
   updateHUD();
@@ -808,11 +850,22 @@ function frame(){requestAnimationFrame(frame);var dt=Math.min(clock.getDelta(),.
  if(landT>0){landT-=dt;sx=1.18;sy=.78} // landing squash
  player.scale.set(sx,sy,1);
  player.visible=!hero&&S.mode!='menu';
- if(hero){hero.visible=S.mode!='menu';hero.position.set(S.mode=='menu'?0:S.x,S.y,S.mode=='menu'?-1.5:0);
+ // Superman flight blend: in fast on takeoff, back upright over the
+ // final second so the landing is feet-first.
+ var flyTarget=(S.mode=='play'&&S.jetpack>0)?Math.min(1,S.jetpack):0;
+ flyPose+=Math.max(-dt*1.7,Math.min(dt*2.7,flyTarget-flyPose));
+ var flyEase=flyPose*flyPose*(3-2*flyPose);
+ if(hero){hero.visible=S.mode!='menu';
+   hero.position.set(S.mode=='menu'?0:S.x,
+     S.y+flyEase*.55+Math.sin(S.time*7)*.05*flyEase,
+     S.mode=='menu'?-1.5:flyEase*.95);
    var targetRotY=S.mode=='menu'?0:Math.PI;
    var dy=targetRotY-hero.rotation.y;
    hero.rotation.y+=dy*Math.min(1,dt*6);
-   hero.rotation.z=S.roll>0?0:lean;
+   // prone, head forward (-Z), feet toward camera; gentle flight bob
+   hero.scale.setScalar(1+flyEase*.22);
+   hero.rotation.x=-1.32*flyEase+Math.sin(S.time*7)*.035*flyEase;
+   hero.rotation.z=S.roll>0?0:lean*(1+flyEase*1.6); // bank into lane changes
    hero.userData.bodyBob=(S.mode=='play'&&grounded&&S.roll<=0)?Math.abs(Math.sin(S.time*(4+S.speed*.5)))*.045:0;
    hero.userData.bodyLean=S.vy>1?-.1:(S.vy<-2?.18:0);
    if(hero.userData.wrap){var baseSc=hero.userData.wrapScale0||hero.userData.wrap.scale.x;
@@ -821,24 +874,23 @@ function frame(){requestAnimationFrame(frame);var dt=Math.min(clock.getDelta(),.
      hero.userData.wrap.scale.x=hero.userData.wrap.scale.z=baseSc;}
    if(jumpAir>=0)jumpAir+=dt;
    if(S.mode=='menu'||S.mode=='over')heroPlay('Idle');
-   else if(S.jetpack>0){heroPlay('Fall');}
+   else if(S.jetpack>0){heroPlay('Idle');} // calm base, Superman pose aimed on top
    else if(S.roll>0){heroPlay('Roll',true,1/.62);} // rolling somersault like before
    else if(jumpAir>=0&&jumpAir<JUMP_DUR+.05&&S.y>S.roof+.02){/* Jump clip already synced to parabola */}
    else if(!grounded&&S.vy<-1)heroPlay('Fall');
    else if(!grounded&&S.vy>1)heroPlay('Jump',true,.833/JUMP_DUR);
    else{heroPlay('Sprint');if(heroActions.Sprint)heroActions.Sprint.timeScale=S.speed/15;}
    if(heroMixer)heroMixer.update(dt);
+   if(flyEase>0)supermanPose(flyEase);
    updateCape(dt);}
 
- jetGroup.visible=S.jetpack>0&&S.mode=='play';if(jetGroup.visible){jetGroup.position.set(S.x,S.y,0);
-  jetFlames.forEach(function(f,i){var sc=1+Math.sin(S.time*42+i*2)*.28;f.scale.set(1,sc,1)});}
  dust.forEach(function(d){if(d.life>0){d.life-=dt;d.m.position.x+=d.vx*dt;d.m.position.y+=d.vy*dt;d.m.position.z+=dt*3;var sc=1+(0.7-d.life)*2;d.m.scale.set(sc,sc,1);d.m.material.opacity=Math.max(0,d.life)*.55;if(d.life<=0)d.m.visible=false}});
  shadow.visible=S.mode!='menu';shadow.position.x=S.x;shadow.position.y=(S.roof>0?3.16:.04);
  var shs=Math.max(.3,1-(S.y-S.roof)*.2);shadow.scale.set(shs,shs,1);shadow.material.opacity=.55*shs;
- camX+=(S.x*.42-camX)*Math.min(1,dt*5);camY+=((4.2+S.y*(S.jetpack>0?.58:.22))-camY)*Math.min(1,dt*4);camera.position.x=camX;camera.position.y=camY;camera.position.z=6.4;camera.lookAt(camX*1.2,1.1+S.y*(S.jetpack>0?.55:.2),-12);var tf=58+Math.max(0,(S.speed-14))*.55;if(Math.abs(camera.fov-tf)>.05){camera.fov+=(tf-camera.fov)*Math.min(1,dt*2);camera.updateProjectionMatrix()}
+ camX+=(S.x*.42-camX)*Math.min(1,dt*5);camY+=((4.2+S.y*(S.jetpack>0?.74:.22))-camY)*Math.min(1,dt*4);camera.position.x=camX;camera.position.y=camY;camera.position.z=6.4;camera.lookAt(camX*1.2,1.1+S.y*(S.jetpack>0?.84:.2),-12);var tf=58+Math.max(0,(S.speed-14))*.55;if(Math.abs(camera.fov-tf)>.05){camera.fov+=(tf-camera.fov)*Math.min(1,dt*2);camera.updateProjectionMatrix()}
  if(S.mode=='menu'){camera.position.set(0,2.2,5.4);camera.lookAt(0,.95,-1.5)}
  renderer.render(scene,camera);
 }
 applyLang();reset();S.mode='menu';frame();
-window.__MM={S:S,collides:collides,act:act,start:start,spawnPattern:spawnPattern};
+window.__MM={S:S,collides:collides,act:act,start:start,spawnPattern:spawnPattern,getHero:function(){return hero},getFly:function(){return flyPose},setFly:function(v){flyPose=v}};
 </script></body></html>
