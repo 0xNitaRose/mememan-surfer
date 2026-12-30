@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<title>MEMEMAN Surfer v35 — $MEMEMAN</title>
+<title>MEMEMAN Surfer v37 — $MEMEMAN</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Fredoka:wght@500;600;700&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -28,10 +28,10 @@ html,body{height:100%;overflow:hidden;background:#2b1055;font-family:'Fredoka','
 .overlay h1 .g{color:#4dff6a}.overlay p{font-family:Nunito,sans-serif;font-weight:800;margin:8px 0 16px;text-shadow:0 2px 6px #000}
 .bigbtn{font-family:inherit;font-size:26px;font-weight:800;color:#fff;background:linear-gradient(180deg,#5df06e,#1db954);border:3px solid #fff;border-radius:999px;padding:12px 46px;box-shadow:0 6px 0 #0d7a36,0 12px 24px rgba(0,0,0,.4);cursor:pointer}
 .bigbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #0d7a36}
-#menu{background-image:linear-gradient(180deg,rgba(20,10,50,.02) 35%,rgba(20,10,50,.82)),url('assets/poster.jpg?v=36');background-size:cover;background-position:center}
+#menu{background-image:linear-gradient(180deg,rgba(20,10,50,.02) 35%,rgba(20,10,50,.82)),url('assets/poster.jpg?v=37');background-size:cover;background-position:center}
 #over{display:none;background:rgba(20,10,50,.55)}
 
-#menu{justify-content:flex-start;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px calc(env(safe-area-inset-bottom,0px) + 16px);background-image:linear-gradient(180deg,rgba(10,20,60,.25),rgba(10,20,60,.05) 45%,rgba(10,20,60,.72)),url('assets/poster.jpg?v=36');background-size:cover;background-position:center 30%}
+#menu{justify-content:flex-start;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px calc(env(safe-area-inset-bottom,0px) + 16px);background-image:linear-gradient(180deg,rgba(10,20,60,.25),rgba(10,20,60,.05) 45%,rgba(10,20,60,.72)),url('assets/poster.jpg?v=37');background-size:cover;background-position:center 30%}
 .topbar{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .topbar .pill{font-size:clamp(14px,4vw,19px)}
 .gear{width:46px;height:46px;border-radius:14px;border:3px solid #fff;background:linear-gradient(180deg,#7dd7f5,#2ea8dd);font-size:22px;box-shadow:0 4px 0 rgba(0,0,0,.35)}
@@ -91,7 +91,7 @@ text-shadow:0 3px 0 #0e7490,0 6px 0 #155e75,0 10px 0 rgba(13,122,54,.9),0 16px 3
 </style></head><body>
 <div id="game"></div>
 <button id="pauseBtn" class="hud">⏸</button>
-<div id="scoreBox" class="hud"><span class="pill"><span id="mult">x1</span> ⭐ <span id="score">0</span></span><br><span class="pill" id="coinPill"><img class="coinIco" src="assets/coin.png?v=36" alt="coin"> <span id="coins">0</span> $MEMEMAN</span></div>
+<div id="scoreBox" class="hud"><span class="pill"><span id="mult">x1</span> ⭐ <span id="score">0</span></span><br><span class="pill" id="coinPill"><img class="coinIco" src="assets/coin.png?v=37" alt="coin"> <span id="coins">0</span> $MEMEMAN</span></div>
 <button id="musicBtn" aria-label="music on/off">🔊</button>
 <div id="lang"><button id="bID" class="on">ID</button><button id="bEN">EN</button></div>
 <div id="power" class="hud"></div><div id="toast"></div>
@@ -99,9 +99,9 @@ text-shadow:0 3px 0 #0e7490,0 6px 0 #155e75,0 10px 0 rgba(13,122,54,.9),0 16px 3
 <a id="wm" href="https://x.com/0xNitaRose" target="_blank" rel="noopener">Dibuat oleh @0xNitaRose · mememan.meme</a>
 <div id="menu" class="overlay">
 <div class="mtop">
- <div class="profile"><img src="assets/coin.png?v=36" alt="Meme Man"><div><div class="pname">MEMEMAN</div><div class="plevel">⭐ LEVEL 7 · $MEMEMAN $0.0<sub>3</sub>39 <span style="color:#4dff6a">▲ +46.75%</span></div><div class="xpbar"><i></i></div></div></div>
+ <div class="profile"><img src="assets/coin.png?v=37" alt="Meme Man"><div><div class="pname">MEMEMAN</div><div class="plevel">⭐ LEVEL 7 · $MEMEMAN $0.0<sub>3</sub>39 <span style="color:#4dff6a">▲ +46.75%</span></div><div class="xpbar"><i></i></div></div></div>
  <div class="counters">
-  <span class="counter"><img src="assets/coin.png?v=36" alt="coin"> 12,450 $MEMEMAN <button class="plus" aria-label="add coins">+</button></span>
+  <span class="counter"><img src="assets/coin.png?v=37" alt="coin"> 12,450 $MEMEMAN <button class="plus" aria-label="add coins">+</button></span>
   <span class="counter">🔑 3 <button class="plus" aria-label="add keys">+</button></span>
  </div>
 </div>
@@ -140,6 +140,8 @@ var lang=localStorage.getItem('mm_lang')||'id';
 function T(k){return L[lang][k]}
 var LANES=[-2.3,0,2.3];
 var S={mode:'menu',lane:1,x:0,y:0,vy:0,roll:0,roof:0,speed:14,score:0,coins:0,dist:0,mult:1,shield:0,magnet:0,double:0,jetpack:0,spawnT:0,coinT:0,time:0};
+// Overhead sign top is y=7.25; flight and its coin trail stay safely above it.
+var ARCH_TOP=7.25,FLY_Y=8.05,AIR_COIN_Y=FLY_Y+1.15;
 var best=+localStorage.getItem('mm_best')||0;
 function applyLang(){document.getElementById('startBtn').textContent=T('play');document.getElementById('againBtn').textContent=T('again');
 document.getElementById('tag').innerHTML=T('tag');document.getElementById('wm').textContent=T('wm');
@@ -340,7 +342,7 @@ for(var pi=0;pi<22;pi++){[-1,1].forEach(function(side){
  var pr=pi%3==0?makeLamp(side):(pi%3==1?makeBench(side):makeSignPost(side,SIGNS[pi%SIGNS.length]));
  pr.position.z=4-pi*7.2-(side>0?3.4:0);scene.add(pr);props.push(pr)});}
 // player sprite (from behind)
-var laneFrom=0,laneTo=0,laneT=1,camX=0,camY=4.2;var texA=new THREE.TextureLoader().load('assets/back1.png?v=36');var texB=new THREE.TextureLoader().load('assets/back2.png?v=36');var tex=texA;var frameT=0,frameFlip=false,anticip=0,landT=0,prevX=0;var dust=[];
+var laneFrom=0,laneTo=0,laneT=1,camX=0,camY=4.2;var texA=new THREE.TextureLoader().load('assets/back1.png?v=37');var texB=new THREE.TextureLoader().load('assets/back2.png?v=37');var tex=texA;var frameT=0,frameFlip=false,anticip=0,landT=0,prevX=0;var dust=[];
 var player=new THREE.Mesh(new THREE.PlaneGeometry(2.15,2.9),new THREE.MeshBasicMaterial({map:tex,transparent:true,alphaTest:.08}));
 player.position.set(0,1.45,0);scene.add(player);
 var shadow=new THREE.Mesh(new THREE.CircleGeometry(.98,24),new THREE.MeshBasicMaterial({color:0x06130c,transparent:true,opacity:.52}));
@@ -365,7 +367,7 @@ function glbNormalize(mesh,tw,th,tl){
   g.userData.baseLen=tl;return g;
 }
 if(THREE.GLTFLoader){
-  new THREE.GLTFLoader().load('assets/subway-assets.glb?v=36',function(gltf){
+  new THREE.GLTFLoader().load('assets/subway-assets.glb?v=37',function(gltf){
     try{
       gltf.scene.updateMatrixWorld(true);
       var meshes=[];gltf.scene.traverse(function(o){if(o.isMesh)meshes.push(o)});
@@ -432,7 +434,7 @@ function buildCape(hero){
   hero.userData.capeBase=capeGeo.attributes.position.array.slice();
 }
 if(THREE.GLTFLoader){
-  new THREE.GLTFLoader().load('assets/neon-runner.glb?v=36',function(gltf){
+  new THREE.GLTFLoader().load('assets/neon-runner.glb?v=37',function(gltf){
     try{
       hero=new THREE.Group();
       var wrap=new THREE.Group();wrap.add(gltf.scene);hero.add(wrap);
@@ -614,7 +616,7 @@ function makeRamp(lane){var g=new THREE.Group();var geo=new THREE.BufferGeometry
  geo.setAttribute('position',new THREE.BufferAttribute(v,3));geo.computeVertexNormals();
  var m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:0x12b5a5,side:THREE.DoubleSide}));m.castShadow=true;g.add(m);
  g.position.x=LANES[lane];return{mesh:g,lane:lane,len:4.4,type:'ramp'}}
-var coinTex=new THREE.TextureLoader().load('assets/coin.png?v=36');
+var coinTex=new THREE.TextureLoader().load('assets/coin.png?v=37');
 var coinFaceGeo=new THREE.CircleGeometry(.4,28);
 var coinFaceMat=new THREE.MeshBasicMaterial({map:coinTex,transparent:true,side:THREE.DoubleSide});
 var coinRimGeo=new THREE.TorusGeometry(.4,.065,10,28);
@@ -625,7 +627,7 @@ function addCoin(lane,z,y){var c=new THREE.Group();
  c.position.set(LANES[lane],y||1,z);scene.add(c);coinsArr.push(c)}
 function coinLine(lane,z0,n,y){for(var i=0;i<n;i++)addCoin(lane,z0-i*1.6,y)}
 function addCoinXYZ(x,y,z){var c=new THREE.Group();c.add(new THREE.Mesh(coinFaceGeo,coinFaceMat));var rim=new THREE.Mesh(coinRimGeo,coinRimMat);rim.castShadow=true;c.add(rim);c.position.set(x,y,z);scene.add(c);coinsArr.push(c)}
-function airCoinTrail(){for(var i=0;i<42;i++){var z=-14-i*2.1;var x=Math.sin(i*.42)*2.3;addCoinXYZ(x,6.35+Math.sin(i*.7)*.35,z)}}
+function airCoinTrail(){for(var i=0;i<42;i++){var z=-14-i*2.1;var x=Math.sin(i*.42)*2.3;addCoinXYZ(x,AIR_COIN_Y+Math.sin(i*.7)*.25,z)}}
 function coinArc(lane,z0){for(var i=0;i<7;i++)addCoin(lane,z0-i*1.3,1+Math.sin(i/6*Math.PI)*1.7)}
 var POWERS=[['🚀','jetpack'],['🧲','magnet'],['🚀','jetpack'],['🧲','magnet'],['🛡️','shield'],['✖️2','double']];
 function powerTex(icon,color){var c=document.createElement('canvas');c.width=c.height=256;var x=c.getContext('2d');
@@ -661,7 +663,7 @@ function start(){reset();S.mode='play';document.getElementById('menu').style.dis
 function gameOver(){if(S.shield>0){S.shield=0;toast('🛡️');obstacles=obstacles.filter(function(o){if(Math.abs(o.mesh.position.z)<7){scene.remove(o.mesh);return false}return true});return}
  S.mode='over';var sc=Math.floor(S.score);if(sc>best){best=sc;localStorage.setItem('mm_best',best)}
  document.getElementById('overTitle').textContent=T('over');
- document.getElementById('overStats').innerHTML='⭐ '+T('score')+': <b>'+sc+'</b> · <img class="coinIco" src="assets/coin.png?v=36"> '+S.coins+' '+T('coins')+' · 📏 '+Math.floor(S.dist)+'m<br>⭐ '+T('best')+': '+best;
+ document.getElementById('overStats').innerHTML='⭐ '+T('score')+': <b>'+sc+'</b> · <img class="coinIco" src="assets/coin.png?v=37"> '+S.coins+' '+T('coins')+' · 📏 '+Math.floor(S.dist)+'m<br>⭐ '+T('best')+': '+best;
  document.getElementById('over').style.display='flex';applyLang()}
 function updateHUD(){document.getElementById('score').textContent=Math.floor(S.score);
  document.getElementById('coins').textContent=S.coins;document.getElementById('mult').textContent='x'+S.mult;
@@ -802,8 +804,8 @@ function frame(){requestAnimationFrame(frame);var dt=Math.min(clock.getDelta(),.
   if(laneT<1){laneT=Math.min(1,laneT+dt/.12);var e=1-Math.pow(1-laneT,3);S.x=laneFrom+(laneTo-laneFrom)*e}else S.x=LANES[S.lane];
   if(S.roll>0)S.roll-=dt;
   var ground=S.roof;
-  if(S.jetpack>0){S.roll=0;anticip=0;var flyY=S.jetpack<1?Math.max(0,5.2*S.jetpack):5.2;
-    S.y+=(flyY-S.y)*Math.min(1,dt*3.2);S.vy=0;jumpAir=-1}
+  if(S.jetpack>0){S.roll=0;anticip=0;var flyY=S.jetpack<.65?Math.max(0,FLY_Y*(S.jetpack/.65)):FLY_Y;
+    S.y+=(flyY-S.y)*Math.min(1,dt*4.8);S.vy=0;jumpAir=-1}
   else{
   if(anticip>0){anticip-=dt;if(anticip<=0){S.vy=11;jumpAir=0;heroPlay('Jump',true,.833/JUMP_DUR)}}
   if(S.vy!==0||S.y>ground){var fallV=S.vy;S.y+=S.vy*dt;S.vy-=27*dt;if(S.y<=ground){S.y=ground;if(fallV<-3){landT=.2;puff(10)}S.vy=0;jumpAir=-1}}}
@@ -887,7 +889,7 @@ function frame(){requestAnimationFrame(frame);var dt=Math.min(clock.getDelta(),.
  dust.forEach(function(d){if(d.life>0){d.life-=dt;d.m.position.x+=d.vx*dt;d.m.position.y+=d.vy*dt;d.m.position.z+=dt*3;var sc=1+(0.7-d.life)*2;d.m.scale.set(sc,sc,1);d.m.material.opacity=Math.max(0,d.life)*.55;if(d.life<=0)d.m.visible=false}});
  shadow.visible=S.mode!='menu';shadow.position.x=S.x;shadow.position.y=(S.roof>0?3.16:.04);
  var shs=Math.max(.3,1-(S.y-S.roof)*.2);shadow.scale.set(shs,shs,1);shadow.material.opacity=.55*shs;
- camX+=(S.x*.42-camX)*Math.min(1,dt*5);camY+=((4.2+S.y*(S.jetpack>0?.74:.22))-camY)*Math.min(1,dt*4);camera.position.x=camX;camera.position.y=camY;camera.position.z=6.4;camera.lookAt(camX*1.2,1.1+S.y*(S.jetpack>0?.84:.2),-12);var tf=58+Math.max(0,(S.speed-14))*.55;if(Math.abs(camera.fov-tf)>.05){camera.fov+=(tf-camera.fov)*Math.min(1,dt*2);camera.updateProjectionMatrix()}
+ camX+=(S.x*.42-camX)*Math.min(1,dt*5);camY+=((4.2+S.y*(.22+.52*flyEase))-camY)*Math.min(1,dt*4);camera.position.x=camX;camera.position.y=camY;camera.position.z=6.4+flyEase*1.2;camera.lookAt(camX*1.2,1.1+S.y*(.2+.64*flyEase),-12);var tf=58+flyEase*4+Math.max(0,(S.speed-14))*.55;if(Math.abs(camera.fov-tf)>.05){camera.fov+=(tf-camera.fov)*Math.min(1,dt*2);camera.updateProjectionMatrix()}
  if(S.mode=='menu'){camera.position.set(0,2.2,5.4);camera.lookAt(0,.95,-1.5)}
  renderer.render(scene,camera);
 }
