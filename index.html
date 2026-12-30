@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<title>MEMEMAN Surfer v15 — $MEMEMAN $STONK</title>
+<title>MEMEMAN Surfer v16 — $MEMEMAN $STONK</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Fredoka:wght@500;600;700&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -122,7 +122,7 @@ text-shadow:0 3px 0 #0e7490,0 6px 0 #155e75,0 10px 0 rgba(13,122,54,.9),0 16px 3
 <p id="tag" style="margin:7px 0 0"></p>
 <div class="howto">🛒 How to buy: 1️⃣ Get a Solana wallet · 2️⃣ Add SOL · 3️⃣ Swap for $MEMEMAN · mememan.meme</div>
 <p id="bestLine"></p>
-<div style="font-size:11px;opacity:.85;margin-top:6px">3D assets: “Sub Way Surf Assets” by Giovanni Messina (Sketchfab), CC-BY-4.0</div>
+<div style="font-size:11px;opacity:.85;margin-top:6px">3D assets CC-BY-4.0: “Subway Surfers” by Capy Studio, “Neon Runner Animations Set” by Guso, “Sub Way Surf Assets” by Giovanni Messina (Sketchfab)</div>
 <nav class="bottomnav">
  <button class="on"><span class="nico">🏠</span><span id="nHome">Beranda</span></button>
  <button><span class="nico">🎯</span><span id="nMission">Misi</span></button>
@@ -351,41 +351,64 @@ if(THREE.GLTFLoader){
         if(n.indexOf('MovingTrain')>=0&&!glbTrain)glbTrain=glbNormalize(m,2.1,3.12,14);
         else if(n.indexOf('Obstacles')>=0&&!glbObstacle)glbObstacle=glbNormalize(m,2.1,1.05,1.2);
       });
-      // WHOLE GLB scene as environment/track segment, cloned + recycled (treadmill).
-      // GLB axes (Unreal cm): X = track length, Y = lateral, Z = up.
-      // Bounds: X -33775..2516, track centre Y~-1330, ground Z~135.
-      // Train mesh 702x240x353 -> scale .0088 gives width 2.11 / height 3.11, matching lanes.
-      var SC=.0088,XC=(-33775+2516)/2,YC=-1330,ZG=135;
-      glbSegLen=(2516-(-33775))*SC;
-      var basis=new THREE.Matrix4().makeBasis(
-        new THREE.Vector3(0,0,-1),  // local X (length) -> world -Z (forward)
-        new THREE.Vector3(-1,0,0),  // local Y (lateral) -> world -X
-        new THREE.Vector3(0,1,0));  // local Z (up) -> world +Y
-      var q=new THREE.Quaternion().setFromRotationMatrix(basis);
+      console.log('GLB train/obstacle',!!glbTrain,!!glbObstacle);
+    }catch(e){console.warn('GLB integrate failed, procedural fallback',e)}
+  },undefined,function(e){console.warn('GLB load failed, procedural fallback',e)});
+}
+
+// --- Capy Studio environment (CC-BY-4.0) + Guso animated character (CC-BY-4.0) ---
+var hero=null,heroMixer=null,heroActions={},heroState='';
+function heroPlay(name){if(!heroMixer||heroState===name||!heroActions[name])return;
+  var prev=heroActions[heroState];heroActions[name].reset().fadeIn(.18).play();
+  if(prev)prev.fadeOut(.18);heroState=name;}
+if(THREE.GLTFLoader){
+  new THREE.GLTFLoader().load('assets/capy-subway.glb?v=16',function(gltf){
+    try{
+      // Capy bounds: length X -898..0, lateral centre Z~-53, ground Y~0, buildings to Y38.
+      var SC=.2;glbSegLen=898*SC;
       for(var si=0;si<2;si++){
         var clone=gltf.scene.clone(true);
-        var kill=[];clone.traverse(function(o){
-          if(o.isMesh){o.castShadow=false;o.receiveShadow=true;
-            var nm=o.name||'';
-            if(nm.indexOf('MovingTrain')>=0||nm.indexOf('Obstacles')>=0)kill.push(o);
-            if(o.material&&o.material.color)o.material=o.material.clone();
-          }});
-        kill.forEach(function(o){if(o.parent)o.parent.remove(o)});
-        var inner=new THREE.Group();inner.position.set(-XC,-YC,-ZG);inner.add(clone);
-        var rot=new THREE.Group();rot.quaternion.copy(q);rot.add(inner);
+        clone.traverse(function(o){if(o.isMesh){o.castShadow=false;o.receiveShadow=true;
+          if(o.name=='Object_10'||o.name=='Object_17')o.visible=false;}});
+        clone.position.set(449,0,53);
+        var rot=new THREE.Group();rot.rotation.y=Math.PI/2;rot.add(clone);
         var seg=new THREE.Group();seg.scale.set(SC,SC,SC);seg.add(rot);
-        seg.position.z=-70-si*glbSegLen;
+        seg.position.z=-glbSegLen/2-si*glbSegLen;
         scene.add(seg);glbSegments.push(seg);
       }
-      // hide procedural track/buildings/props: GLB scene replaces them
       procEnv.forEach(function(o){o.visible=false});
       sleepers.forEach(function(o){o.visible=false});
       scenery.forEach(function(o){o.visible=false});
       arches.forEach(function(o){o.visible=false});
       props.forEach(function(o){o.visible=false});
-      console.log('GLB env segments',glbSegments.length,'segLen',glbSegLen,'train',!!glbTrain,'obstacle',!!glbObstacle);
-    }catch(e){console.warn('GLB integrate failed, procedural fallback',e)}
-  },undefined,function(e){console.warn('GLB load failed, procedural fallback',e)});
+      console.log('Capy env segments',glbSegments.length,'segLen',glbSegLen);
+    }catch(e){console.warn('Capy env failed, fallback',e)}
+  },undefined,function(e){console.warn('Capy load failed, fallback',e)});
+  new THREE.GLTFLoader().load('assets/neon-runner.glb?v=16',function(gltf){
+    try{
+      hero=new THREE.Group();
+      var model=gltf.scene;
+      model.traverse(function(o){if(o.isMesh){o.castShadow=true;o.frustumCulled=false;
+        if(o.material){o.material=o.material.clone();
+          if(o.material.name=='Suit'){o.material.color=new THREE.Color(0x1b2a6b);if(o.material.emissive)o.material.emissive=new THREE.Color(0x0a1030)}
+          if(o.material.name=='Neon'){o.material.color=new THREE.Color(0x19e3c2);if(o.material.emissive)o.material.emissive=new THREE.Color(0x0a7a68)}}}});
+      var bb=new THREE.Box3().setFromObject(model),size=new THREE.Vector3();bb.getSize(size);
+      var sc=2.55/Math.max(size.y,.001);model.scale.set(sc,sc,sc);
+      model.position.y=-bb.min.y*sc;
+      hero.add(model);
+      // sky-blue cape with emblem colour, flowing behind
+      var cape=new THREE.Mesh(new THREE.PlaneGeometry(1.15,1.7,6,8),
+        new THREE.MeshPhongMaterial({color:0x5db9e8,side:THREE.DoubleSide,shininess:30}));
+      cape.position.set(0,1.55,.34);cape.rotation.x=.5;hero.add(cape);hero.userData.cape=cape;
+      hero.rotation.y=Math.PI; // face forward (-Z), back to camera
+      scene.add(hero);player.visible=false;
+      heroMixer=new THREE.AnimationMixer(model);
+      (gltf.animations||[]).forEach(function(clip){
+        var key=clip.name.split('|').pop();heroActions[key]=heroMixer.clipAction(clip);});
+      heroPlay('Idle');
+      console.log('Neon hero loaded, anims',Object.keys(heroActions),'size',size);
+    }catch(e){console.warn('Neon hero failed, sprite fallback',e);hero=null}
+  },undefined,function(e){console.warn('Neon load failed, sprite fallback',e)});
 }
 // obstacles & coins
 var obstacles=[],coinsArr=[],powers=[];
@@ -579,6 +602,16 @@ function frame(){requestAnimationFrame(frame);var dt=Math.min(clock.getDelta(),.
  else if(S.vy<-3){sx=.94;sy=1.08} // falling stretch
  if(landT>0){landT-=dt;sx=1.18;sy=.78} // landing squash
  player.scale.set(sx,sy,1);
+ if(hero){hero.position.set(S.x,S.y,0);
+   hero.rotation.z=S.roll>0?0:lean;
+   if(hero.userData.cape)hero.userData.cape.rotation.x=.5+Math.sin(S.time*9)*.12+(S.mode=='play'?.25:0);
+   if(S.mode=='menu'||S.mode=='over')heroPlay('Idle');
+   else if(S.roll>0)heroPlay('Roll');
+   else if(S.vy>1)heroPlay('Jump');
+   else if(S.vy<-2)heroPlay('Fall');
+   else heroPlay('Sprint');
+   if(heroMixer)heroMixer.update(dt*(S.mode=='play'?Math.max(.7,S.speed/16):1));}
+
  dust.forEach(function(d){if(d.life>0){d.life-=dt;d.m.position.x+=d.vx*dt;d.m.position.y+=d.vy*dt;d.m.position.z+=dt*3;var sc=1+(0.7-d.life)*2;d.m.scale.set(sc,sc,1);d.m.material.opacity=Math.max(0,d.life)*.55;if(d.life<=0)d.m.visible=false}});
  shadow.position.x=S.x;shadow.position.y=(S.roof>0?3.16:.04);
  var shs=Math.max(.3,1-(S.y-S.roof)*.2);shadow.scale.set(shs,shs,1);shadow.material.opacity=.55*shs;
