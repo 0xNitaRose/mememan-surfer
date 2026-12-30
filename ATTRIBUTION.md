@@ -13,3 +13,8 @@ via Sketchfab; meshes were rescaled/repositioned/recolored to fit the game.
 
 Not used: "Subway Surfers" environment by Capy Studio / "Subway Surfers Maps" by CLfanmodel (bridge diorama, track scale did not fit the 3 lanes; removed in v18)
 and Jake character by Raph3D (static, no animations).
+
+- Character (`assets/mememan3d.glb`, v23): untextured Hunyuan image-to-3D shape
+  generated from the user's own MEMEMAN photo; static mesh (no rig/animations),
+  vertex-colored and animated procedurally in-game. Neon Runner character
+  removed in v23 (kept in repo history only).
