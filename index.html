@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<title>MEMEMAN Surfer v59 — $MEMEMAN</title>
+<title>MEMEMAN Surfer v60 — $MEMEMAN</title>
 <meta name="theme-color" content="#0c2a52">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -17,7 +17,7 @@
 html,body{height:100%;overflow:hidden;background:#2b1055;font-family:'Fredoka','Baloo 2','Nunito',system-ui,sans-serif;touch-action:none}
 #game{position:fixed;inset:0}canvas{display:block}
 .hud{position:fixed;z-index:5;color:#fff;pointer-events:none;text-shadow:0 2px 0 rgba(0,0,0,.35)}
-#pauseBtn{top:calc(env(safe-area-inset-top,0px) + 10px);left:10px;width:52px;height:52px;border-radius:14px;background:linear-gradient(180deg,#7dd7f5,#2ea8dd);border:3px solid #fff;box-shadow:0 4px 0 rgba(0,0,0,.3);font-size:22px;color:#fff;pointer-events:auto;cursor:pointer}
+#pauseBtn{display:none;top:calc(env(safe-area-inset-top,0px) + 10px);left:10px;width:52px;height:52px;border-radius:14px;background:linear-gradient(180deg,#7dd7f5,#2ea8dd);border:3px solid #fff;box-shadow:0 4px 0 rgba(0,0,0,.3);font-size:22px;color:#fff;pointer-events:auto;cursor:pointer}
 #scoreBox{display:none;top:calc(env(safe-area-inset-top,0px) + 10px);right:10px;text-align:right}
 .pill{display:inline-block;background:rgba(20,24,60,.82);border-radius:12px;padding:3px 12px;font-size:clamp(18px,5vw,26px);font-weight:800;line-height:1.25}
 #coinPill{margin-top:5px;font-size:clamp(16px,4.5vw,22px)}
@@ -37,10 +37,10 @@ html,body{height:100%;overflow:hidden;background:#2b1055;font-family:'Fredoka','
 .overlay h1 .g{color:#4dff6a}.overlay p{font-family:Nunito,sans-serif;font-weight:800;margin:8px 0 16px;text-shadow:0 2px 6px #000}
 .bigbtn{font-family:inherit;font-size:26px;font-weight:800;color:#fff;background:linear-gradient(180deg,#5df06e,#1db954);border:3px solid #fff;border-radius:999px;padding:12px 46px;box-shadow:0 6px 0 #0d7a36,0 12px 24px rgba(0,0,0,.4);cursor:pointer}
 .bigbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #0d7a36}
-#menu{background-image:linear-gradient(180deg,rgba(20,10,50,.02) 35%,rgba(20,10,50,.82)),url('assets/poster.jpg?v=59');background-size:cover;background-position:center}
+#menu{background-image:linear-gradient(180deg,rgba(20,10,50,.02) 35%,rgba(20,10,50,.82)),url('assets/poster.jpg?v=60');background-size:cover;background-position:center}
 #over{display:none;background:rgba(20,10,50,.55)}
 
-#menu{justify-content:flex-start;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px calc(env(safe-area-inset-bottom,0px) + 16px);background-image:linear-gradient(180deg,rgba(10,20,60,.25),rgba(10,20,60,.05) 45%,rgba(10,20,60,.72)),url('assets/poster.jpg?v=59');background-size:cover;background-position:center 30%}
+#menu{justify-content:flex-start;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px calc(env(safe-area-inset-bottom,0px) + 16px);background-image:linear-gradient(180deg,rgba(10,20,60,.25),rgba(10,20,60,.05) 45%,rgba(10,20,60,.72)),url('assets/poster.jpg?v=60');background-size:cover;background-position:center 30%}
 .topbar{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .topbar .pill{font-size:clamp(14px,4vw,19px)}
 .gear{width:46px;height:46px;border-radius:14px;border:3px solid #fff;background:linear-gradient(180deg,#7dd7f5,#2ea8dd);font-size:22px;box-shadow:0 4px 0 rgba(0,0,0,.35)}
@@ -140,7 +140,7 @@ text-shadow:0 3px 0 #0e7490,0 6px 0 #155e75,0 10px 0 rgba(13,122,54,.9),0 16px 3
 </style></head><body>
 <div id="game"></div>
 <button id="pauseBtn" class="hud">⏸</button>
-<div id="scoreBox" class="hud"><span class="pill"><span id="mult">x1</span> ⭐ <span id="score">0</span></span><br><span class="pill" id="coinPill"><img class="coinIco" src="assets/coin.png?v=59" alt="coin"> <span id="coins">0</span> $MEMEMAN</span></div>
+<div id="scoreBox" class="hud"><span class="pill"><span id="mult">x1</span> ⭐ <span id="score">0</span></span><br><span class="pill" id="coinPill"><img class="coinIco" src="assets/coin.png?v=60" alt="coin"> <span id="coins">0</span> $MEMEMAN</span></div>
 <button id="musicBtn" aria-label="music on/off">🔊</button>
 <div id="lang"><button id="bID">ID</button><button id="bEN" class="on">EN</button></div>
 <div id="power" class="hud"></div><div id="toast"></div>
@@ -148,9 +148,9 @@ text-shadow:0 3px 0 #0e7490,0 6px 0 #155e75,0 10px 0 rgba(13,122,54,.9),0 16px 3
 <a id="wm" href="https://x.com/0xNitaRose" target="_blank" rel="noopener">Dibuat oleh @0xNitaRose · mememan.meme</a>
 <div id="menu" class="overlay">
 <div class="mtop">
- <div class="profile"><img src="assets/coin.png?v=59" alt="Meme Man"><div><div class="pname">MEMEMAN</div><div class="plevel">⭐ LEVEL <span id="levelNum">7</span> · $MEMEMAN <span id="livePrice">$0.0<sub>3</sub>39</span> <span id="liveChange" style="color:#4dff6a">▲ +46.75%</span></div><div class="xpbar"><i id="xpFill"></i></div></div></div>
+ <div class="profile"><img src="assets/coin.png?v=60" alt="Meme Man"><div><div class="pname">MEMEMAN</div><div class="plevel">⭐ LEVEL <span id="levelNum">7</span> · $MEMEMAN <span id="livePrice">$0.0<sub>3</sub>39</span> <span id="liveChange" style="color:#4dff6a">▲ +46.75%</span></div><div class="xpbar"><i id="xpFill"></i></div></div></div>
  <div class="counters">
-  <span class="counter"><img src="assets/coin.png?v=59" alt="coin"> <span id="menuCoins">12,450</span> $MEMEMAN <button class="plus" aria-label="add coins">+</button></span>
+  <span class="counter"><img src="assets/coin.png?v=60" alt="coin"> <span id="menuCoins">12,450</span> $MEMEMAN <button class="plus" aria-label="add coins">+</button></span>
   <span class="counter">🔑 <span id="menuKeys">3</span> <button class="plus" aria-label="add keys">+</button></span>
  </div>
 </div>
@@ -348,7 +348,7 @@ function openPanel(kind){
   '<h3>💙 '+(id?'Kredit':'Credits')+'</h3>'+
   (id?'Dibuat oleh <a href="https://x.com/0xNitaRose" target="_blank" rel="noopener">@0xNitaRose</a> untuk komunitas <a href="https://mememan.meme" target="_blank" rel="noopener">mememan.meme</a> — Hold $MEMEMAN, earn $STONK.':
       'Made by <a href="https://x.com/0xNitaRose" target="_blank" rel="noopener">@0xNitaRose</a> for the <a href="https://mememan.meme" target="_blank" rel="noopener">mememan.meme</a> community — Hold $MEMEMAN, earn $STONK.')+
-  '<br><small>MEMEMAN Surfer v59 · '+(id?'kualitas grafis menyesuaikan HP otomatis':'graphics quality auto-adjusts to your phone')+'</small></div>';
+  '<br><small>MEMEMAN Surfer v60 · '+(id?'kualitas grafis menyesuaikan HP otomatis':'graphics quality auto-adjusts to your phone')+'</small></div>';
   var ib=document.getElementById('installBtn');
   if(ib&&window.__mmInstall){ib.style.display='inline-block';
    ib.onclick=function(){var p=window.__mmInstall;window.__mmInstall=null;ib.style.display='none';p.prompt();};}
@@ -658,7 +658,7 @@ for(var pi=0;pi<22;pi++){[-1,1].forEach(function(side){
  var pr=pi%3==0?makeLamp(side):(pi%3==1?makeBench(side):makeSignPost(side,SIGNS[pi%SIGNS.length]));
  pr.position.z=4-pi*7.2-(side>0?3.4:0);scene.add(pr);props.push(pr)});}
 // player sprite (from behind)
-var laneFrom=0,laneTo=0,laneT=1,laneDur=.12,laneVel=0,bank=0,camX=0,camY=4.2,landGrace=0;var texA=new THREE.TextureLoader().load('assets/back1.png?v=59');var texB=new THREE.TextureLoader().load('assets/back2.png?v=59');var tex=texA;var frameT=0,frameFlip=false,anticip=0,landT=0,prevX=0;var dust=[];
+var laneFrom=0,laneTo=0,laneT=1,laneDur=.12,laneVel=0,bank=0,camX=0,camY=4.2,landGrace=0;var texA=new THREE.TextureLoader().load('assets/back1.png?v=60');var texB=new THREE.TextureLoader().load('assets/back2.png?v=60');var tex=texA;var frameT=0,frameFlip=false,anticip=0,landT=0,prevX=0;var dust=[];
 var player=new THREE.Mesh(new THREE.PlaneGeometry(2.15,2.9),new THREE.MeshBasicMaterial({map:tex,transparent:true,alphaTest:.08}));
 player.position.set(0,1.45,0);scene.add(player);
 var shadow=new THREE.Mesh(new THREE.CircleGeometry(.98,24),new THREE.MeshBasicMaterial({color:0x06130c,transparent:true,opacity:.52}));
@@ -759,7 +759,7 @@ function buildFace(hero,bones){
       m.map=t;m.needsUpdate=true});
     group.visible=true;updateFace();
   };
-  img.src='assets/coin.png?v=59';
+  img.src='assets/coin.png?v=60';
 }
 function updateFace(){
   if(!hero||!hero.userData.face)return;
@@ -774,7 +774,7 @@ function updateFace(){
     .add(f.bindOffset.clone().applyQuaternion(delta));
 }
 if(THREE.GLTFLoader){
-  new THREE.GLTFLoader().load('assets/neon-runner.glb?v=59',function(gltf){
+  new THREE.GLTFLoader().load('assets/neon-runner.glb?v=60',function(gltf){
     try{
       hero=new THREE.Group();
       var wrap=new THREE.Group();wrap.add(gltf.scene);hero.add(wrap);
@@ -986,7 +986,7 @@ function makeRamp(lane){var g=new THREE.Group();var geo=new THREE.BufferGeometry
  for(var i=0;i<4;i++){var t=.18+i*.22,stripe=box(1.7,.07,.34,i%2?0xffffff:0x0b2a6b,0,3.1*t+.05,2.2-4.4*t,g);
    stripe.rotation.x=Math.atan2(3.1,4.4)}
  g.position.x=LANES[lane];return{mesh:g,lane:lane,len:4.4,type:'ramp'}}
-var coinTex=new THREE.TextureLoader().load('assets/coin.png?v=59');
+var coinTex=new THREE.TextureLoader().load('assets/coin.png?v=60');
 var coinFaceGeo=new THREE.CircleGeometry(.4,28);
 var coinFaceMat=new THREE.MeshBasicMaterial({map:coinTex,transparent:true,side:THREE.DoubleSide});
 var coinRimGeo=new THREE.TorusGeometry(.4,.065,10,28);
@@ -1037,16 +1037,16 @@ function reset(){obstacles.forEach(function(o){scene.remove(o.mesh)});coinsArr.f
  obstacles=[];coinsArr=[];powers=[];
  S.lane=1;S.x=0;laneFrom=0;laneTo=0;laneT=1;laneDur=.12;laneVel=0;bank=0;nextPowerDist=0;camX=0;S.y=0;S.vy=0;S.roll=0;S.roof=0;S.speed=14;S.score=0;S.coins=0;S.dist=0;S.mult=1;S.shield=0;S.magnet=0;S.double=0;S.jetpack=0;flyPose=0;S.spawnT=1.2;S.xpAwarded=0;
  coinLine(1,-22,10,1);coinArc(1,-40);addPower(1,-64,'jetpack',true);coinLine(1,-82,8,1);updateHUD()}
-function start(){reset();S.mode='play';document.getElementById('scoreBox').style.display='block';document.getElementById('menu').style.display='none';document.getElementById('over').style.display='none'}
+function start(){reset();S.mode='play';var pb=document.getElementById('pauseBtn');pb.style.display='block';pb.textContent='⏸';document.getElementById('scoreBox').style.display='block';document.getElementById('menu').style.display='none';document.getElementById('over').style.display='none'}
 function gameOver(){if(S.shield>0){S.shield=0;sfx('shield');toast('🛡️');obstacles=obstacles.filter(function(o){if(Math.abs(o.mesh.position.z)<7){scene.remove(o.mesh);return false}return true});return}
- S.mode='over';sfx('crash');document.getElementById('scoreBox').style.display='none';var sc=saneRunScore();if(sc>best){best=sc;saveBest()}
+ S.mode='over';sfx('crash');document.getElementById('pauseBtn').style.display='none';document.getElementById('scoreBox').style.display='none';var sc=saneRunScore();if(sc>best){best=sc;saveBest()}
  daily.runs++;daily.dist+=Math.floor(S.dist);if(sc>daily.score)daily.score=sc;saveDaily();
  pendingEntry=qualifies(sc)?{id:'e'+Date.now(),name:'MEMEMAN',score:sc,coins:S.coins,dist:Math.floor(S.dist)}:null;savedEntryId=null;
  var nr=document.getElementById('nameRow');nr.style.display=pendingEntry?'flex':'none';
  if(pendingEntry){var inp=document.getElementById('nameInput');inp.value=localStorage.getItem('mm_player_name')||'';document.getElementById('saveScoreBtn').textContent=T('save')}
  var xpGain=Math.max(0,Math.floor(sc/100)+Math.floor(S.dist/50)-(S.xpAwarded||0));S.xpAwarded=(S.xpAwarded||0)+xpGain;addXP(xpGain);var lvNow=levelInfo(totalXP).level;
  document.getElementById('overTitle').textContent=T('over');
- document.getElementById('overStats').innerHTML='⭐ '+T('score')+': <b>'+sc+'</b> · <img class="coinIco" src="assets/coin.png?v=59"> '+S.coins+' '+T('coins')+' · 📏 '+Math.floor(S.dist)+'m · ✨ +'+(xpGain+S.coins*5)+' XP · ⭐ LEVEL '+lvNow+'<br>⭐ '+T('best')+': '+best;
+ document.getElementById('overStats').innerHTML='⭐ '+T('score')+': <b>'+sc+'</b> · <img class="coinIco" src="assets/coin.png?v=60"> '+S.coins+' '+T('coins')+' · 📏 '+Math.floor(S.dist)+'m · ✨ +'+(xpGain+S.coins*5)+' XP · ⭐ LEVEL '+lvNow+'<br>⭐ '+T('best')+': '+best;
  document.getElementById('reviveBtn').style.display=totalKeys>0?'block':'none';document.getElementById('over').style.display='flex';applyLang()}
 function updateHUD(){var flying=S.jetpack>0;coinsArr.forEach(function(c){c.visible=!flying||!!c.userData.air});powers.forEach(function(p){p.mesh.visible=!flying});document.getElementById('score').textContent=Math.floor(S.score);
  document.getElementById('coins').textContent=fmtCoins(totalCoins);document.getElementById('mult').textContent='x'+S.mult;
@@ -1083,7 +1083,7 @@ document.getElementById('shareBtn').onclick=function(){
 document.getElementById('startBtn').onclick=start;document.getElementById('againBtn').onclick=start;
 document.getElementById('saveScoreBtn').onclick=savePendingScore;
 document.getElementById('nameInput').addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Enter')savePendingScore()});
-document.getElementById('reviveBtn').onclick=function(){if(totalKeys<=0||S.mode!=='over')return;if(savedEntryId){board=board.filter(function(r){return r.id!==savedEntryId});savedEntryId=null;persistBoard();renderBoard()}pendingEntry=null;totalKeys--;saveKeys();obstacles=obstacles.filter(function(o){if(Math.abs(o.mesh.position.z)<14){scene.remove(o.mesh);return false}return true});S.y=0;S.vy=0;S.roll=0;S.roof=0;S.shield=1;S.mode='play';document.getElementById('scoreBox').style.display='block';document.getElementById('over').style.display='none';toast('🔑 '+(lang=='id'?'BANGKIT!':'REVIVED!'))};
+document.getElementById('reviveBtn').onclick=function(){if(totalKeys<=0||S.mode!=='over')return;if(savedEntryId){board=board.filter(function(r){return r.id!==savedEntryId});savedEntryId=null;persistBoard();renderBoard()}pendingEntry=null;totalKeys--;saveKeys();obstacles=obstacles.filter(function(o){if(Math.abs(o.mesh.position.z)<14){scene.remove(o.mesh);return false}return true});S.y=0;S.vy=0;S.roll=0;S.roof=0;S.shield=1;S.mode='play';var pb=document.getElementById('pauseBtn');pb.style.display='block';pb.textContent='⏸';document.getElementById('scoreBox').style.display='block';document.getElementById('over').style.display='none';toast('🔑 '+(lang=='id'?'BANGKIT!':'REVIVED!'))};
 document.getElementById('pauseBtn').onclick=function(){if(S.mode=='play'){S.mode='pause';this.textContent='▶'}else if(S.mode=='pause'){S.mode='play';this.textContent='⏸'}};
 // pure collision helper (testable)
 function collides(type,py,roll,roof){if(type=='train')return py<2.6;if(type=='low')return py<1.05&&roof<1;if(type=='high')return roll<=0&&py<2.6;return false}
