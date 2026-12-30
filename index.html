@@ -27,10 +27,10 @@ html,body{height:100%;overflow:hidden;background:#2b1055;font-family:'Fredoka','
 .overlay h1 .g{color:#4dff6a}.overlay p{font-family:Nunito,sans-serif;font-weight:800;margin:8px 0 16px;text-shadow:0 2px 6px #000}
 .bigbtn{font-family:inherit;font-size:26px;font-weight:800;color:#fff;background:linear-gradient(180deg,#5df06e,#1db954);border:3px solid #fff;border-radius:999px;padding:12px 46px;box-shadow:0 6px 0 #0d7a36,0 12px 24px rgba(0,0,0,.4);cursor:pointer}
 .bigbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #0d7a36}
-#menu{background-image:linear-gradient(180deg,rgba(20,10,50,.02) 35%,rgba(20,10,50,.82)),url('assets/poster.jpg?v=33');background-size:cover;background-position:center}
+#menu{background-image:linear-gradient(180deg,rgba(20,10,50,.02) 35%,rgba(20,10,50,.82)),url('assets/poster.jpg?v=34');background-size:cover;background-position:center}
 #over{display:none;background:rgba(20,10,50,.55)}
 
-#menu{justify-content:flex-start;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px calc(env(safe-area-inset-bottom,0px) + 16px);background-image:linear-gradient(180deg,rgba(10,20,60,.25),rgba(10,20,60,.05) 45%,rgba(10,20,60,.72)),url('assets/poster.jpg?v=33');background-size:cover;background-position:center 30%}
+#menu{justify-content:flex-start;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px calc(env(safe-area-inset-bottom,0px) + 16px);background-image:linear-gradient(180deg,rgba(10,20,60,.25),rgba(10,20,60,.05) 45%,rgba(10,20,60,.72)),url('assets/poster.jpg?v=34');background-size:cover;background-position:center 30%}
 .topbar{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .topbar .pill{font-size:clamp(14px,4vw,19px)}
 .gear{width:46px;height:46px;border-radius:14px;border:3px solid #fff;background:linear-gradient(180deg,#7dd7f5,#2ea8dd);font-size:22px;box-shadow:0 4px 0 rgba(0,0,0,.35)}
@@ -90,7 +90,7 @@ text-shadow:0 3px 0 #0e7490,0 6px 0 #155e75,0 10px 0 rgba(13,122,54,.9),0 16px 3
 </style></head><body>
 <div id="game"></div>
 <button id="pauseBtn" class="hud">⏸</button>
-<div id="scoreBox" class="hud"><span class="pill"><span id="mult">x1</span> ⭐ <span id="score">0</span></span><br><span class="pill" id="coinPill"><img class="coinIco" src="assets/coin.png?v=33" alt="coin"> <span id="coins">0</span> $MEMEMAN</span></div>
+<div id="scoreBox" class="hud"><span class="pill"><span id="mult">x1</span> ⭐ <span id="score">0</span></span><br><span class="pill" id="coinPill"><img class="coinIco" src="assets/coin.png?v=34" alt="coin"> <span id="coins">0</span> $MEMEMAN</span></div>
 <button id="musicBtn" aria-label="music on/off">🔊</button>
 <div id="lang"><button id="bID" class="on">ID</button><button id="bEN">EN</button></div>
 <div id="power" class="hud"></div><div id="toast"></div>
@@ -98,9 +98,9 @@ text-shadow:0 3px 0 #0e7490,0 6px 0 #155e75,0 10px 0 rgba(13,122,54,.9),0 16px 3
 <a id="wm" href="https://x.com/0xNitaRose" target="_blank" rel="noopener">Dibuat oleh @0xNitaRose · mememan.meme</a>
 <div id="menu" class="overlay">
 <div class="mtop">
- <div class="profile"><img src="assets/coin.png?v=33" alt="Meme Man"><div><div class="pname">MEMEMAN</div><div class="plevel">⭐ LEVEL 7 · $MEMEMAN $0.0<sub>3</sub>39 <span style="color:#4dff6a">▲ +46.75%</span></div><div class="xpbar"><i></i></div></div></div>
+ <div class="profile"><img src="assets/coin.png?v=34" alt="Meme Man"><div><div class="pname">MEMEMAN</div><div class="plevel">⭐ LEVEL 7 · $MEMEMAN $0.0<sub>3</sub>39 <span style="color:#4dff6a">▲ +46.75%</span></div><div class="xpbar"><i></i></div></div></div>
  <div class="counters">
-  <span class="counter"><img src="assets/coin.png?v=33" alt="coin"> 12,450 $MEMEMAN <button class="plus" aria-label="add coins">+</button></span>
+  <span class="counter"><img src="assets/coin.png?v=34" alt="coin"> 12,450 $MEMEMAN <button class="plus" aria-label="add coins">+</button></span>
   <span class="counter">🔑 3 <button class="plus" aria-label="add keys">+</button></span>
  </div>
 </div>
@@ -339,7 +339,7 @@ for(var pi=0;pi<22;pi++){[-1,1].forEach(function(side){
  var pr=pi%3==0?makeLamp(side):(pi%3==1?makeBench(side):makeSignPost(side,SIGNS[pi%SIGNS.length]));
  pr.position.z=4-pi*7.2-(side>0?3.4:0);scene.add(pr);props.push(pr)});}
 // player sprite (from behind)
-var laneFrom=0,laneTo=0,laneT=1,camX=0,camY=4.2;var texA=new THREE.TextureLoader().load('assets/back1.png?v=33');var texB=new THREE.TextureLoader().load('assets/back2.png?v=33');var tex=texA;var frameT=0,frameFlip=false,anticip=0,landT=0,prevX=0;var dust=[];
+var laneFrom=0,laneTo=0,laneT=1,camX=0,camY=4.2;var texA=new THREE.TextureLoader().load('assets/back1.png?v=34');var texB=new THREE.TextureLoader().load('assets/back2.png?v=34');var tex=texA;var frameT=0,frameFlip=false,anticip=0,landT=0,prevX=0;var dust=[];
 var player=new THREE.Mesh(new THREE.PlaneGeometry(2.15,2.9),new THREE.MeshBasicMaterial({map:tex,transparent:true,alphaTest:.08}));
 player.position.set(0,1.45,0);scene.add(player);
 var shadow=new THREE.Mesh(new THREE.CircleGeometry(.98,24),new THREE.MeshBasicMaterial({color:0x06130c,transparent:true,opacity:.52}));
@@ -364,7 +364,7 @@ function glbNormalize(mesh,tw,th,tl){
   g.userData.baseLen=tl;return g;
 }
 if(THREE.GLTFLoader){
-  new THREE.GLTFLoader().load('assets/subway-assets.glb?v=33',function(gltf){
+  new THREE.GLTFLoader().load('assets/subway-assets.glb?v=34',function(gltf){
     try{
       gltf.scene.updateMatrixWorld(true);
       var meshes=[];gltf.scene.traverse(function(o){if(o.isMesh)meshes.push(o)});
@@ -420,9 +420,7 @@ function buildCape(hero){
   var capeGroup=new THREE.Group();
   capeGroup.position.set(0,0,0);capeGroup.rotation.set(0,0,0); // vertices anchored to arm bones in hero space
   capeGroup.add(cape);
-  var collar=new THREE.Mesh(new THREE.TorusGeometry(.23,.045,10,24,Math.PI),
-    new THREE.MeshPhongMaterial({color:0x0b3d91,shininess:20}));
-  collar.position.set(0,1.5,-.1);hero.userData.capeCollar=collar;collar.rotation.x=Math.PI/2;capeGroup.add(collar);
+  hero.userData.capeCollar=null; // no collar: nothing blue around the bald head
   hero.userData.capeClasps=[];
   [-.25,.25].forEach(function(cx){
     var clasp=new THREE.Mesh(new THREE.SphereGeometry(.055,14,12),
@@ -433,7 +431,7 @@ function buildCape(hero){
   hero.userData.capeBase=capeGeo.attributes.position.array.slice();
 }
 if(THREE.GLTFLoader){
-  new THREE.GLTFLoader().load('assets/neon-runner.glb?v=33',function(gltf){
+  new THREE.GLTFLoader().load('assets/neon-runner.glb?v=34',function(gltf){
     try{
       hero=new THREE.Group();
       var wrap=new THREE.Group();wrap.add(gltf.scene);hero.add(wrap);
@@ -445,7 +443,7 @@ if(THREE.GLTFLoader){
           // white boots/gloves, silver belt.
           var pos=o.geometry.attributes.position,cols=[];
           for(var i=0;i<pos.count;i++){var x=pos.getX(i),y=pos.getY(i),col;
-            if(y>1.5)col=[.82,.64,.53];
+            if(y>1.46&&Math.abs(x)<.14)col=[.82,.64,.53]; // bald head+neck skin only
             else if(y<.4||Math.abs(x)>.4)col=[.94,.96,.98];
             else if(y>.9&&y<1.0&&Math.abs(x)<.22)col=[.78,.83,.88];
             else if(y>1.12)col=[.08,.22,.58];
@@ -454,7 +452,13 @@ if(THREE.GLTFLoader){
           o.geometry.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));
           o.material=new THREE.MeshPhongMaterial({vertexColors:true,skinning:true,shininess:18,specular:0x223355});
         }else if(mn==='Neon'){
-          o.material=new THREE.MeshPhongMaterial({color:0x2fb9e6,emissive:0x0a4a66,skinning:true,shininess:30});
+          // Trim strips: cyan on suit, but skin on head so no blue cap/trim
+          var npos=o.geometry.attributes.position,ncols=[];
+          for(var j=0;j<npos.count;j++){var nx=npos.getX(j),ny=npos.getY(j);
+            var nc=(ny>1.46&&Math.abs(nx)<.14)?[.82,.64,.53]:[.18,.73,.90];
+            ncols.push(nc[0],nc[1],nc[2]);}
+          o.geometry.setAttribute('color',new THREE.Float32BufferAttribute(ncols,3));
+          o.material=new THREE.MeshPhongMaterial({vertexColors:true,skinning:true,shininess:30});
         }});
       heroMixer=new THREE.AnimationMixer(gltf.scene);
       gltf.animations.forEach(function(clip){
@@ -601,7 +605,7 @@ function makeRamp(lane){var g=new THREE.Group();var geo=new THREE.BufferGeometry
  geo.setAttribute('position',new THREE.BufferAttribute(v,3));geo.computeVertexNormals();
  var m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:0x12b5a5,side:THREE.DoubleSide}));m.castShadow=true;g.add(m);
  g.position.x=LANES[lane];return{mesh:g,lane:lane,len:4.4,type:'ramp'}}
-var coinTex=new THREE.TextureLoader().load('assets/coin.png?v=33');
+var coinTex=new THREE.TextureLoader().load('assets/coin.png?v=34');
 var coinFaceGeo=new THREE.CircleGeometry(.4,28);
 var coinFaceMat=new THREE.MeshBasicMaterial({map:coinTex,transparent:true,side:THREE.DoubleSide});
 var coinRimGeo=new THREE.TorusGeometry(.4,.065,10,28);
@@ -636,7 +640,7 @@ function start(){reset();S.mode='play';document.getElementById('menu').style.dis
 function gameOver(){if(S.shield>0){S.shield=0;toast('🛡️');obstacles=obstacles.filter(function(o){if(Math.abs(o.mesh.position.z)<7){scene.remove(o.mesh);return false}return true});return}
  S.mode='over';var sc=Math.floor(S.score);if(sc>best){best=sc;localStorage.setItem('mm_best',best)}
  document.getElementById('overTitle').textContent=T('over');
- document.getElementById('overStats').innerHTML='⭐ '+T('score')+': <b>'+sc+'</b> · <img class="coinIco" src="assets/coin.png?v=33"> '+S.coins+' '+T('coins')+' · 📏 '+Math.floor(S.dist)+'m<br>⭐ '+T('best')+': '+best;
+ document.getElementById('overStats').innerHTML='⭐ '+T('score')+': <b>'+sc+'</b> · <img class="coinIco" src="assets/coin.png?v=34"> '+S.coins+' '+T('coins')+' · 📏 '+Math.floor(S.dist)+'m<br>⭐ '+T('best')+': '+best;
  document.getElementById('over').style.display='flex';applyLang()}
 function updateHUD(){document.getElementById('score').textContent=Math.floor(S.score);
  document.getElementById('coins').textContent=S.coins;document.getElementById('mult').textContent='x'+S.mult;
