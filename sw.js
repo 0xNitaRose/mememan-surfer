@@ -1,8 +1,8 @@
-// MEMEMAN Surfer service worker v82 — offline after first load.
+// MEMEMAN Surfer service worker v83 — offline after first load.
 // Navigation: network-first (fresh game when online, cache when offline).
 // Same-origin assets: stale-while-revalidate. Cross-origin (DexScreener
 // price, fonts) always goes to network so the live price stays live.
-var CACHE = 'mm-surfer-v82';
+var CACHE = 'mm-surfer-v83';
 var CORE = ['./', 'index.html', 'manifest.webmanifest',
   'assets/coin.png', 'assets/poster.jpg', 'assets/back1.png', 'assets/back2.png',
   'assets/neon-runner.glb', 'assets/icon-192.png', 'assets/icon-512.png',
