@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<title>MEMEMAN Surfer v85 — $MEMEMAN</title>
+<title>MEMEMAN Surfer v86 — $MEMEMAN</title>
 <meta name="theme-color" content="#0c2a52">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -467,7 +467,8 @@ function paintCape(c){
  x.restore();
  if(hero.userData.capeTex)hero.userData.capeTex.needsUpdate=true;
 }
-function openPanel(kind,noRefresh){
+var currentPanel=null;
+function openPanel(kind,noRefresh){currentPanel=kind;
  var body=document.getElementById('panelBody'),title=document.getElementById('panelTitle');
  if(kind==='info'){
   var id=lang=='id';
@@ -489,7 +490,7 @@ function openPanel(kind,noRefresh){
   '<h3>💙 '+(id?'Kredit':'Credits')+'</h3>'+
   (id?'Dibuat oleh <a href="https://x.com/0xNitaRose" target="_blank" rel="noopener">@0xNitaRose</a> untuk komunitas <a href="https://mememan.meme" target="_blank" rel="noopener">mememan.meme</a> — Hold $MEMEMAN, earn $STONK.':
       'Made by <a href="https://x.com/0xNitaRose" target="_blank" rel="noopener">@0xNitaRose</a> for the <a href="https://mememan.meme" target="_blank" rel="noopener">mememan.meme</a> community — Hold $MEMEMAN, earn $STONK.')+
-  '<br><small>MEMEMAN Surfer v85 · '+(id?'kualitas grafis menyesuaikan HP otomatis':'graphics quality auto-adjusts to your phone')+'</small></div>';
+  '<br><small>MEMEMAN Surfer v86 · '+(id?'kualitas grafis menyesuaikan HP otomatis':'graphics quality auto-adjusts to your phone')+'</small></div>';
   var ib=document.getElementById('installBtn');
   if(ib&&window.__mmInstall){ib.style.display='inline-block';
    ib.onclick=function(){var p=window.__mmInstall;window.__mmInstall=null;ib.style.display='none';p.prompt();};}
@@ -497,7 +498,7 @@ function openPanel(kind,noRefresh){
   title.textContent='🏆 '+T('boardTitle');
   body.innerHTML='<div class="board" style="width:100%;margin:0 auto"><ol>'+boardRows(10)+'</ol>'+
    '<div class="boardNote">'+boardNoteText()+'</div></div>';
-  if(!noRefresh)fetchOnlineBoard().then(function(){if(document.getElementById('panel').style.display=='flex')openPanel('board',true)});
+  if(!noRefresh)fetchOnlineBoard().then(function(){if(currentPanel==='board'&&document.getElementById('panel').style.display=='flex')openPanel('board',true)}); // v86: late refresh must not pull user back to Scores
  }else if(kind==='missions'){
   title.textContent='🎯 '+(lang=='id'?'Misi Harian':'Daily Missions');
   body.innerHTML=todaysMissions().map(function(m,i){
@@ -532,7 +533,7 @@ function openPanel(kind,noRefresh){
  }
  document.getElementById('panel').style.display='flex';
 }
-function closePanel(){document.getElementById('panel').style.display='none'}
+function closePanel(){currentPanel=null;document.getElementById('panel').style.display='none'}
 function applyLang(){document.getElementById('startBtn').textContent=T('play');document.getElementById('againBtn').textContent=T('again');document.getElementById('menuBtn').textContent=T('menu');document.getElementById('pauseTitle').textContent=T('paused');document.getElementById('pauseResumeBtn').textContent=T('resume');document.getElementById('pauseMenuBtn').textContent=T('menu');
 document.getElementById('tag').innerHTML=T('tag');document.getElementById('wm').textContent=T('wm');
 document.getElementById('bestLine').textContent=best?('⭐ '+T('best')+': '+best):'';paintMenuCoins();paintLevel();paintKeys();
@@ -1156,7 +1157,7 @@ function makeCrate(lane){var g=new THREE.Group();
  label.position.set(0,1.28,.87);g.add(label);
  var labelB=label.clone();labelB.position.z=-.87;labelB.rotation.y=Math.PI;g.add(labelB);
  emblemDisc(.42,0,.68,.87,g);emblemDisc(.42,0,.68,-.87,g).rotation.y=Math.PI;
- g.position.x=LANES[lane];return{mesh:g,lane:lane,len:1.7,type:'low'}}
+ g.position.x=LANES[lane];return{mesh:g,lane:lane,len:1.7,type:'crate'}}
 function makeRamp(lane){var g=new THREE.Group();var geo=new THREE.BufferGeometry();
  var v=new Float32Array([-1,0,2.2, 1,0,2.2, 1,0,-2.2, -1,0,2.2, 1,0,-2.2, -1,0,-2.2, -1,0,2.2, -1,3.1,-2.2, 1,3.1,-2.2, -1,0,2.2, 1,3.1,-2.2, 1,0,2.2]);
  geo.setAttribute('position',new THREE.BufferAttribute(v,3));geo.computeVertexNormals();
@@ -1177,7 +1178,7 @@ function addCoin(lane,z,y){y=y||1;
  var c=new THREE.Group();
  var f=new THREE.Mesh(coinFaceGeo,coinFaceMat);c.add(f);
  var rim=new THREE.Mesh(coinRimGeo,coinRimMat);rim.castShadow=true;c.add(rim);
- c.position.set(LANES[lane],y,z);scene.add(c);coinsArr.push(c)}
+ c.position.set(LANES[lane],y,z);c.visible=S.jetpack<=0;scene.add(c);coinsArr.push(c)} // v86: ground coins spawned mid-flight stay hidden
 function coinLine(lane,z0,n,y){for(var i=0;i<n;i++)addCoin(lane,z0-i*1.6,y)}
 function addCoinXYZ(x,y,z){var c=new THREE.Group();c.add(new THREE.Mesh(coinFaceGeo,coinFaceMat));var rim=new THREE.Mesh(coinRimGeo,coinRimMat);rim.castShadow=true;c.add(rim);c.position.set(x,y,z);c.userData.air=true;scene.add(c);coinsArr.push(c)}
 function airCoinTrail(){var n=Math.min(84,Math.max(36,Math.ceil((S.speed+1)*6.5/2.6)));for(var i=0;i<n;i++){var z=-16-i*2.6;var x=Math.sin(i*.23)*2.3;addCoinXYZ(x,AIR_COIN_Y+Math.sin(i*.45)*.18,z)}} // v70: trail spans the full 7s flight at current speed (was fixed 42, half the flight empty at max speed)
@@ -1200,7 +1201,7 @@ function addPower(lane,z,kind,force){var encounter=S.dist-z;
  sp.scale.set(1.45,1.45,1);g.add(sp);
  var ring=new THREE.Mesh(new THREE.TorusGeometry(.82,.07,10,36),new THREE.MeshBasicMaterial({color:p[1]=='jetpack'?0xff4757:0xffc400}));
  ring.rotation.x=Math.PI/2.4;g.add(ring);g.userData.ring=ring;
- g.position.set(LANES[lane],1.55,z);scene.add(g);powers.push({mesh:g,kind:p[1],lane:lane,baseY:1.55});return true}
+ g.position.set(LANES[lane],1.55,z);g.visible=S.jetpack<=0;scene.add(g);powers.push({mesh:g,kind:p[1],lane:lane,baseY:1.55});return true}
 function maybePower(lane,z){if(Math.random()<.38)addPower(lane,z,Math.random()<.125?'key':null)} // v61: ~1 pattern in 3, plus spacing gate; keys stay rare
 var lastTrainLen=0;
 function spawnPattern(){var z=-88;var free=Math.floor(Math.random()*3);var r=Math.random();lastTrainLen=0;
@@ -1219,14 +1220,16 @@ function spawnPattern(){var z=-88;var free=Math.floor(Math.random()*3);var r=Mat
 function toast(t){var e=document.getElementById('toast');e.textContent=t;e.style.opacity=1;setTimeout(function(){e.style.opacity=0},1100)}
 function reset(){obstacles.forEach(function(o){disposeObj(o.mesh)});coinsArr.forEach(function(c){scene.remove(c)});powers.forEach(function(p){disposeObj(p.mesh)});
  obstacles=[];coinsArr=[];powers=[];
- S.lane=1;S.x=0;laneFrom=0;laneTo=0;laneT=1;laneDur=.14;laneVel=0;laneV0=0;laneLean=0;laneYaw=0;bank=0;nextPowerDist=0;camX=0;S.y=0;S.vy=0;S.roll=0;S.roof=0;S.speed=14;S.score=0;S.coins=0;S.dist=0;S.mult=1;S.shield=0;S.magnet=0;S.double=0;S.jetpack=0;flyPose=0;roofGrace=0;landGrace=0;safeGrace=0;S.spawnT=1.2;S.xpAwarded=0;
+ S.lane=1;S.x=0;laneFrom=0;laneTo=0;laneT=1;laneDur=.14;laneVel=0;laneV0=0;laneLean=0;laneYaw=0;bank=0;nextPowerDist=0;camX=0;S.y=0;S.vy=0;S.roll=0;S.roof=0;S.speed=14;S.score=0;S.coins=0;S.dist=0;S.mult=1;S.shield=0;S.magnet=0;S.double=0;S.jetpack=0;flyPose=0;roofGrace=0;landGrace=0;safeGrace=0;S.spawnT=1.2;S.xpAwarded=0;S.countedRun=false;S.countedDist=0;anticip=0;landT=0;smokeAcc=0;dust.forEach(function(d){d.life=0;d.m.visible=false});smoke.forEach(function(d){d.life=0;d.m.visible=false;d.m.material.opacity=0}); // v86: no leftover jump/dust/smoke from previous run
  coinLine(1,-22,10,1);coinArc(1,-40);addPower(1,-64,'jetpack',true);coinLine(1,-82,8,1);updateHUD()}
-function start(){reset();S.mode='play';var pb=document.getElementById('pauseBtn');pb.style.display='block';pb.textContent='⏸';document.getElementById('scoreBox').style.display='block';document.getElementById('musicBtn').style.display='none';document.getElementById('lang').style.display='none';document.getElementById('ctrl').style.display='flex';document.getElementById('menu').style.display='none';document.getElementById('over').style.display='none';document.getElementById('pauseMenu').style.display='none'}
-function backToMenu(){reset();S.mode='menu';document.getElementById('pauseBtn').style.display='none';document.getElementById('scoreBox').style.display='none';document.getElementById('ctrl').style.display='none';document.getElementById('power').innerHTML='';document.getElementById('over').style.display='none';document.getElementById('pauseMenu').style.display='none';document.getElementById('menu').style.display='flex';document.getElementById('musicBtn').style.display='block';document.getElementById('lang').style.display='flex';paintMusic();applyLang();fetchOnlineBoard()} // v74: back to menu from game over, music + ID/EN restored
+function start(){reset();S.mode='play';var pb=document.getElementById('pauseBtn');pb.style.display='block';pb.textContent='⏸';document.getElementById('scoreBox').style.display='block';document.getElementById('musicBtn').style.display='none';document.getElementById('lang').style.display='none';document.getElementById('ctrl').style.display='flex';document.getElementById('menu').style.display='none';document.getElementById('over').style.display='none';document.getElementById('pauseMenu').style.display='none';document.getElementById('wm').style.pointerEvents='none'}
+function backToMenu(){reset();S.mode='menu';document.getElementById('pauseBtn').style.display='none';document.getElementById('scoreBox').style.display='none';document.getElementById('ctrl').style.display='none';document.getElementById('power').innerHTML='';document.getElementById('over').style.display='none';document.getElementById('pauseMenu').style.display='none';document.getElementById('menu').style.display='flex';document.getElementById('musicBtn').style.display='block';document.getElementById('lang').style.display='flex';document.getElementById('wm').style.pointerEvents='auto';paintMusic();applyLang();fetchOnlineBoard()} // v74: back to menu from game over, music + ID/EN restored
 function clearAhead(range){obstacles=obstacles.filter(function(o){var half=(o.len||1)/2;if(o.mesh.position.z+half>-range&&o.mesh.position.z-half<2){disposeObj(o.mesh);return false}return true})} // v70: clear by obstacle span, incl. long trains overlapping the player
-function gameOver(){if(S.shield>0){S.shield=0;sfx('shield');toast('🛡️');clearAhead(28);safeGrace=Math.max(safeGrace,.9);return} // v70: wider clear + grace, no chain crash at max speed
+function gameOver(){if(S.mode!=='play')return; // v86: two obstacles same frame must not double-count
+ if(S.shield>0){S.shield=0;sfx('shield');toast('🛡️');clearAhead(28);safeGrace=Math.max(safeGrace,.9);return} // v70: wider clear + grace, no chain crash at max speed
  S.mode='over';sfx('crash');document.getElementById('pauseBtn').style.display='none';document.getElementById('scoreBox').style.display='none';document.getElementById('musicBtn').style.display='none';document.getElementById('lang').style.display='none';document.getElementById('ctrl').style.display='none';document.getElementById('power').innerHTML='';var sc=saneRunScore();if(sc>best){best=sc;saveBest()}
- daily.runs++;daily.dist+=Math.floor(S.dist);if(sc>daily.score)daily.score=sc;saveDaily();
+ if(!S.countedRun){daily.runs++;S.countedRun=true}daily.dist+=Math.max(0,Math.floor(S.dist)-(S.countedDist||0));S.countedDist=Math.floor(S.dist);if(sc>daily.score) // v86: revive does not recount run/distance
+ daily.score=sc;saveDaily();
  pendingEntry=qualifies(sc)?{id:'e'+Date.now(),name:'MEMEMAN',score:sc,coins:S.coins,dist:Math.floor(S.dist)}:null;savedEntryId=null;
  var nr=document.getElementById('nameRow');nr.style.display=pendingEntry?'flex':'none';
  if(pendingEntry){var inp=document.getElementById('nameInput');inp.value=localStorage.getItem('mm_player_name')||'';document.getElementById('saveScoreBtn').textContent=T('save')}
@@ -1234,10 +1237,12 @@ function gameOver(){if(S.shield>0){S.shield=0;sfx('shield');toast('🛡️');cle
  document.getElementById('overTitle').textContent=T('over');
  document.getElementById('overStats').innerHTML='⭐ '+T('score')+': <b>'+sc+'</b> · <img class="coinIco" src="assets/coin.png?v=85"> '+S.coins+' '+T('coins')+' · 📏 '+Math.floor(S.dist)+'m · ✨ +'+(xpGain+S.coins*5)+' XP · ⭐ LEVEL '+lvNow+'<br>⭐ '+T('best')+': '+best;
  document.getElementById('reviveBtn').style.display=totalKeys>0?'block':'none';document.getElementById('over').style.display='flex';applyLang()}
-function updateHUD(){var flying=S.jetpack>0;coinsArr.forEach(function(c){c.visible=!flying||!!c.userData.air});powers.forEach(function(p){p.mesh.visible=!flying});document.getElementById('score').textContent=Math.floor(S.score);
+var _hudFly=null,_hudPw=null,_hudScore=null;
+function updateHUD(){var flying=S.jetpack>0;if(flying!==_hudFly){_hudFly=flying;coinsArr.forEach(function(c){c.visible=!flying||!!c.userData.air});powers.forEach(function(p){p.mesh.visible=!flying})}
+ var scNow=Math.floor(S.score);if(scNow!==_hudScore){_hudScore=scNow;document.getElementById('score').textContent=scNow}
  document.getElementById('coins').textContent=fmtCoins(totalCoins);document.getElementById('mult').textContent='x'+S.mult;
  var pw='';if(S.jetpack>0)pw+='<span class="pw">🚀 '+S.jetpack.toFixed(1)+'s</span>';if(S.magnet>0)pw+='<span class="pw">🧲 '+S.magnet.toFixed(1)+'s</span>';if(S.shield>0)pw+='<span class="pw">🛡️</span>';if(S.double>0)pw+='<span class="pw">✖️2 '+S.double.toFixed(1)+'s</span>';
- document.getElementById('power').innerHTML=pw}
+ if(pw!==_hudPw){_hudPw=pw;document.getElementById('power').innerHTML=pw}} // v86: no innerHTML rewrite every frame
 // v84: Subway-Surfers-style lane glide. Cubic Hermite (smoothstep) with the
 // entry velocity carried over, so chained swipes keep flowing instead of
 // stop-starting; zero velocity at both ends of a single change.
@@ -1253,7 +1258,7 @@ function act(a){if(S.mode!=='play')return;
  if(a=='down'&&S.jetpack<=0){if(S.y>S.roof+.1){S.vy=-16;jumpAir=-1;sfx('roll');heroPlay('Fall')}else if(S.roll<=0){S.roll=.62;sfx('roll')}}}
 document.querySelectorAll('#ctrl button').forEach(function(b){b.addEventListener('touchstart',function(e){e.preventDefault();act(b.dataset.a)},{passive:false});
  b.addEventListener('mousedown',function(){act(b.dataset.a)})});
-addEventListener('keydown',function(e){if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;var m={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',a:'left',d:'right',w:'up',s:'down',' ':'up'};
+addEventListener('keydown',function(e){if(e.repeat)return;if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;var m={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',a:'left',d:'right',w:'up',s:'down',' ':'up'};
  if(m[e.key]){e.preventDefault();act(m[e.key])}});
 // v85: swipe registers mid-gesture (touchmove, 18px) and chains without
 // lifting the finger: after each action the origin resets to the current
@@ -1298,8 +1303,10 @@ function resumeGame(){if(S.mode!=='pause')return;S.mode='play';document.getEleme
 document.getElementById('pauseBtn').onclick=function(){if(S.mode=='play'){S.mode='pause';this.textContent='▶';document.getElementById('pauseMenu').style.display='flex'}else if(S.mode=='pause'){resumeGame()}};
 document.getElementById('pauseResumeBtn').onclick=resumeGame;
 document.getElementById('pauseMenuBtn').onclick=function(){document.getElementById('pauseMenu').style.display='none';backToMenu()};
+document.addEventListener('visibilitychange',function(){if(document.hidden&&S.mode=='play'){S.mode='pause';document.getElementById('pauseBtn').textContent='▶';document.getElementById('pauseMenu').style.display='flex'}}); // v86: auto-pause when tab hidden
 // pure collision helper (testable)
-function collides(type,py,roll,roof){if(type=='train')return py<2.6;if(type=='low')return py<1.05&&roof<1;if(type=='high')return roll<=0&&py<2.6;return false}
+function collides(type,py,roll,roof){if(type=='train')return py<2.6;if(type=='low')return py<1.05&&roof<1;if(type=='crate')return py<1.55&&roof<1;if(type=='high') // v86: crate is 1.7 tall, was pass-through at jump y 1.05-1.55
+ return roll<=0&&py<2.6;return false}
 var capeVelX=0,prevHeroX=0;
 function updateCape(dt){
   if(!hero||!hero.userData.capeMesh)return;
@@ -1395,7 +1402,8 @@ function supermanPose(amt){
   aimBone(b.shinL,b.footL,-.05,-.05+sw2*.03,1,amt);
 }
 var clock=new THREE.Clock();
-function frame(){requestAnimationFrame(frame);qualityTick(performance.now());var dt=Math.min(clock.getDelta(),.05);S.time+=dt;updateDayNight(S.time);
+function frame(){requestAnimationFrame(frame);qualityTick(performance.now());var dt=Math.min(clock.getDelta(),.05);if(S.mode=='pause')dt=0; // v86: pause freezes hero/cape/day-night/smoke too, not just distance
+ S.time+=dt;updateDayNight(S.time);
  var moving=S.mode=='play'||S.mode=='menu';
  var spd=S.mode=='play'?S.speed:7;
  if(moving){sleepers.forEach(function(s){s.position.z+=spd*dt;if(s.position.z>10)s.position.z-=154});
@@ -1444,14 +1452,15 @@ function frame(){requestAnimationFrame(frame);qualityTick(performance.now());var
   if(!onRoof&&S.roof>0){S.roof=0;if(S.y>2.6)roofGrace=Math.max(roofGrace,.3);if(S.y>0&&S.vy===0)S.vy=-2} // v69: grace dropping off a roof
   obstacles=obstacles.filter(function(o){if(o.mesh.position.z-(o.len||1)/2>12){disposeObj(o.mesh);return false}return true});
   coinsArr.forEach(function(c){c.position.z+=S.speed*dt;c.rotation.y+=dt*5;
-   if(S.magnet>0&&c.position.z>-15&&c.position.z<3){var mp=Math.min(1,dt*9);c.position.x+=(S.x-c.position.x)*mp;c.position.y+=((S.y+1.15)-c.position.y)*mp;c.position.z+=(0-c.position.z)*dt*2.2}});
+   if(S.magnet>0&&S.jetpack<=0&&!c.userData.air&&c.position.y<3.2&&c.position.z>-15&&c.position.z<3){var mp= // v86: magnet must not pull sky/roof coins down
+   Math.min(1,dt*9);c.position.x+=(S.x-c.position.x)*mp;c.position.y+=((S.y+1.15)-c.position.y)*mp;c.position.z+=(0-c.position.z)*dt*2.2}});
   coinsArr=coinsArr.filter(function(c){var dz=c.position.z;
    var catchX=S.jetpack>0?1.55:1.05,catchZ=S.jetpack>0?1.15:.85,catchY=S.jetpack>0?1.7:1.35;
    if(Math.abs(dz)<catchZ&&Math.abs(c.position.x-S.x)<catchX&&Math.abs(c.position.y-(S.y+1.15))<catchY){
      S.coins++;sfx('coin');addCoinTotal();S.score+=25*S.mult*(S.double>0?2:1);scene.remove(c);return false}
    if(dz>11){scene.remove(c);return false}return true});
   powers.forEach(function(p){p.mesh.position.z+=S.speed*dt;p.mesh.position.y=p.baseY+Math.sin(S.time*5+p.lane)*.16;if(p.mesh.userData.ring)p.mesh.userData.ring.rotation.z+=dt*3});
-  powers=powers.filter(function(p){if(Math.abs(p.mesh.position.z)<.95&&Math.abs(S.x-LANES[p.lane])<1.05&&S.jetpack<=0){
+  powers=powers.filter(function(p){if(Math.abs(p.mesh.position.z)<.95&&Math.abs(S.x-LANES[p.lane])<1.05&&S.jetpack<=0&&Math.abs((S.y+1.15)-p.mesh.position.y)<1.35){ // v86: no pickup at jump peak / from train roof
      sfx('powerup');if(p.kind=='shield')S.shield=1;else if(p.kind=='jetpack'){S.jetpack=7;laneVel*=.3;S.roll=0;daily.fly++;saveDaily();airCoinTrail()}else if(p.kind=='magnet'){S.magnet=10;toast('🧲 MAGNET!')}else if(p.kind=='key'){totalKeys++;saveKeys();toast('🔑 +1')}else{S.double=9;toast('✖️2')}
      disposeObj(p.mesh);return false}
    if(p.mesh.position.z>11){disposeObj(p.mesh);return false}return true});
