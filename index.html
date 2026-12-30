@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<title>MEMEMAN Surfer v16 — $MEMEMAN $STONK</title>
+<title>MEMEMAN Surfer v17 — $MEMEMAN $STONK</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Fredoka:wght@500;600;700&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -51,7 +51,7 @@ text-shadow:0 3px 0 #123,3px 0 0 #123,-3px 0 0 #123,0 -3px 0 #123,3px 3px 0 #123
 #toast{position:fixed;top:22%;left:50%;transform:translateX(-50%);z-index:7;font-size:clamp(24px,7vw,38px);font-weight:800;color:#ffe14d;text-shadow:0 3px 0 #b45309,0 6px 18px rgba(0,0,0,.5);opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
 
 /* ===== v12 menu ala Subway Surfers, huruf lembut membulat ===== */
-#menu{justify-content:flex-start;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px calc(env(safe-area-inset-bottom,0px) + 10px);background-image:linear-gradient(180deg,rgba(8,47,73,.18),rgba(8,47,73,.02) 42%,rgba(8,47,73,.66)),url('assets/poster.jpg?v=15');background-size:cover;background-position:center 28%;overflow:hidden}
+#menu{justify-content:flex-start;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px calc(env(safe-area-inset-bottom,0px) + 10px);background:linear-gradient(180deg,rgba(8,47,73,.30),rgba(8,47,73,0) 38%,rgba(8,47,73,0) 62%,rgba(8,47,73,.55));overflow:hidden}
 #menu *{font-family:'Fredoka','Baloo 2','Nunito',sans-serif}
 .mtop{width:100%;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;z-index:3}
 .profile{display:flex;align-items:center;gap:8px;background:rgba(12,35,64,.72);border:3px solid rgba(255,255,255,.92);border-radius:22px;padding:5px 12px 6px 5px;box-shadow:0 5px 0 rgba(0,0,0,.28),0 10px 22px rgba(0,0,0,.28);text-align:left}
@@ -362,7 +362,7 @@ function heroPlay(name){if(!heroMixer||heroState===name||!heroActions[name])retu
   var prev=heroActions[heroState];heroActions[name].reset().fadeIn(.18).play();
   if(prev)prev.fadeOut(.18);heroState=name;}
 if(THREE.GLTFLoader){
-  new THREE.GLTFLoader().load('assets/capy-subway.glb?v=16',function(gltf){
+  new THREE.GLTFLoader().load('assets/capy-subway.glb?v=17',function(gltf){
     try{
       // Capy bounds: length X -898..0, lateral centre Z~-53, ground Y~0, buildings to Y38.
       var SC=.2;glbSegLen=898*SC;
@@ -384,7 +384,7 @@ if(THREE.GLTFLoader){
       console.log('Capy env segments',glbSegments.length,'segLen',glbSegLen);
     }catch(e){console.warn('Capy env failed, fallback',e)}
   },undefined,function(e){console.warn('Capy load failed, fallback',e)});
-  new THREE.GLTFLoader().load('assets/neon-runner.glb?v=16',function(gltf){
+  new THREE.GLTFLoader().load('assets/neon-runner.glb?v=17',function(gltf){
     try{
       hero=new THREE.Group();
       var model=gltf.scene;
@@ -392,21 +392,51 @@ if(THREE.GLTFLoader){
         if(o.material){o.material=o.material.clone();
           if(o.material.name=='Suit'){o.material.color=new THREE.Color(0x1b2a6b);if(o.material.emissive)o.material.emissive=new THREE.Color(0x0a1030)}
           if(o.material.name=='Neon'){o.material.color=new THREE.Color(0x19e3c2);if(o.material.emissive)o.material.emissive=new THREE.Color(0x0a7a68)}}}});
-      var bb=new THREE.Box3().setFromObject(model),size=new THREE.Vector3();bb.getSize(size);
-      var sc=2.55/Math.max(size.y,.001);model.scale.set(sc,sc,sc);
-      model.position.y=-bb.min.y*sc;
-      hero.add(model);
-      // sky-blue cape with emblem colour, flowing behind
-      var cape=new THREE.Mesh(new THREE.PlaneGeometry(1.15,1.7,6,8),
-        new THREE.MeshPhongMaterial({color:0x5db9e8,side:THREE.DoubleSide,shininess:30}));
-      cape.position.set(0,1.55,.34);cape.rotation.x=.5;hero.add(cape);hero.userData.cape=cape;
-      hero.rotation.y=Math.PI; // face forward (-Z), back to camera
-      scene.add(hero);player.visible=false;
+      // Skinned-mesh geometry bounds lie (bind pose ~1.8 but rig nodes scale
+      // x100), which made the hero giant. Measure the posed ORG- bones instead
+      // and normalize to 1.7 units tall with feet on the track.
+      var scaler=new THREE.Group();scaler.add(model);hero.add(scaler);
       heroMixer=new THREE.AnimationMixer(model);
       (gltf.animations||[]).forEach(function(clip){
         var key=clip.name.split('|').pop();heroActions[key]=heroMixer.clipAction(clip);});
-      heroPlay('Idle');
-      console.log('Neon hero loaded, anims',Object.keys(heroActions),'size',size);
+      heroPlay('Idle');heroMixer.update(.1);
+      hero.updateMatrixWorld(true);
+      var minY=1e9,maxY=-1e9,wp=new THREE.Vector3();
+      model.traverse(function(o){
+        if(o.isBone&&o.name.indexOf('ORG-')===0){
+          o.getWorldPosition(wp);
+          if(wp.y<minY)minY=wp.y;if(wp.y>maxY)maxY=wp.y;}});
+      var boneH=Math.max(maxY-minY,.001),sc=1.7/boneH;
+      scaler.scale.set(sc,sc,sc);
+      scaler.position.y=-minY*sc-.06; // lowest bone (toe) sits just above sole
+      hero.userData.scale=sc;hero.userData.boneH=boneH;
+      // sky-blue cape BEHIND the back: hero is rotated PI, so local -Z is
+      // world +Z (toward camera). Tapered shape, emblem diamond, no white slab.
+      var capeShape=new THREE.Shape();
+      capeShape.moveTo(-.34,.62);capeShape.lineTo(.34,.62);
+      capeShape.quadraticCurveTo(.46,-.1,.38,-.62);
+      capeShape.quadraticCurveTo(0,-.78,-.38,-.62);
+      capeShape.quadraticCurveTo(-.46,-.1,-.34,.62);
+      var capeTex=canvasTex(256,384,function(x){
+        var g=x.createLinearGradient(0,0,0,384);
+        g.addColorStop(0,'#7fd0f5');g.addColorStop(1,'#2f8fd0');
+        x.fillStyle=g;x.fillRect(0,0,256,384);
+        x.save();x.translate(128,150);x.rotate(Math.PI/4);
+        x.fillStyle='#0b3d66';x.fillRect(-52,-52,104,104);
+        x.strokeStyle='#aef3ff';x.lineWidth=10;x.strokeRect(-52,-52,104,104);
+        x.restore();
+        x.fillStyle='#aef3ff';
+        x.beginPath();x.ellipse(128,132,34,20,0,0,7);x.fill();
+        x.beginPath();x.ellipse(128,172,34,20,0,0,7);x.fill();});
+      var capeGeo=new THREE.ShapeGeometry(capeShape,8);
+      (function(){var uv=capeGeo.attributes.uv,pos=capeGeo.attributes.position;
+        for(var i=0;i<uv.count;i++)uv.setXY(i,(pos.getX(i)+.46)/.92,(pos.getY(i)+.78)/1.4);})();
+      var cape=new THREE.Mesh(capeGeo,
+        new THREE.MeshPhongMaterial({map:capeTex,side:THREE.DoubleSide,shininess:25}));
+      cape.position.set(0,1.02,-.26);cape.rotation.x=-.38;hero.add(cape);hero.userData.cape=cape;
+      hero.rotation.y=Math.PI; // face forward (-Z), back to camera
+      scene.add(hero);player.visible=false;
+      console.log('Neon hero loaded, anims',Object.keys(heroActions),'boneH',boneH,'scale',sc);
     }catch(e){console.warn('Neon hero failed, sprite fallback',e);hero=null}
   },undefined,function(e){console.warn('Neon load failed, sprite fallback',e)});
 }
@@ -602,9 +632,12 @@ function frame(){requestAnimationFrame(frame);var dt=Math.min(clock.getDelta(),.
  else if(S.vy<-3){sx=.94;sy=1.08} // falling stretch
  if(landT>0){landT-=dt;sx=1.18;sy=.78} // landing squash
  player.scale.set(sx,sy,1);
- if(hero){hero.position.set(S.x,S.y,0);
+ if(hero){hero.position.set(S.mode=='menu'?0:S.x,S.y,S.mode=='menu'?-1.5:0);
+   var targetRotY=S.mode=='menu'?0:Math.PI;
+   var dy=targetRotY-hero.rotation.y;
+   hero.rotation.y+=dy*Math.min(1,dt*6);
    hero.rotation.z=S.roll>0?0:lean;
-   if(hero.userData.cape)hero.userData.cape.rotation.x=.5+Math.sin(S.time*9)*.12+(S.mode=='play'?.25:0);
+   if(hero.userData.cape)hero.userData.cape.rotation.x=-.38-Math.sin(S.time*9)*.1-(S.mode=='play'?.22:0);
    if(S.mode=='menu'||S.mode=='over')heroPlay('Idle');
    else if(S.roll>0)heroPlay('Roll');
    else if(S.vy>1)heroPlay('Jump');
@@ -615,7 +648,8 @@ function frame(){requestAnimationFrame(frame);var dt=Math.min(clock.getDelta(),.
  dust.forEach(function(d){if(d.life>0){d.life-=dt;d.m.position.x+=d.vx*dt;d.m.position.y+=d.vy*dt;d.m.position.z+=dt*3;var sc=1+(0.7-d.life)*2;d.m.scale.set(sc,sc,1);d.m.material.opacity=Math.max(0,d.life)*.55;if(d.life<=0)d.m.visible=false}});
  shadow.position.x=S.x;shadow.position.y=(S.roof>0?3.16:.04);
  var shs=Math.max(.3,1-(S.y-S.roof)*.2);shadow.scale.set(shs,shs,1);shadow.material.opacity=.55*shs;
- camX+=(S.x*.42-camX)*Math.min(1,dt*5);camY+=((5.4+S.y*.28)-camY)*Math.min(1,dt*4);camera.position.x=camX;camera.position.y=camY;camera.lookAt(camX*1.35,1.6+S.y*.25,-14);var tf=62+Math.max(0,(S.speed-14))*.55;if(Math.abs(camera.fov-tf)>.05){camera.fov+=(tf-camera.fov)*Math.min(1,dt*2);camera.updateProjectionMatrix()}
+ camX+=(S.x*.42-camX)*Math.min(1,dt*5);camY+=((5.4+S.y*.28)-camY)*Math.min(1,dt*4);camera.position.x=camX;camera.position.y=camY;camera.position.z=8.2;camera.lookAt(camX*1.35,1.6+S.y*.25,-14);var tf=62+Math.max(0,(S.speed-14))*.55;if(Math.abs(camera.fov-tf)>.05){camera.fov+=(tf-camera.fov)*Math.min(1,dt*2);camera.updateProjectionMatrix()}
+ if(S.mode=='menu'){camera.position.set(0,2.6,6.2);camera.lookAt(0,1.15,-1.5)}
  renderer.render(scene,camera);
 }
 applyLang();reset();S.mode='menu';frame();
