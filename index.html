@@ -670,7 +670,7 @@ function frame(){requestAnimationFrame(frame);var dt=Math.min(clock.getDelta(),.
    if(heroMixer)heroMixer.update(dt*(S.mode=='play'?Math.max(.7,S.speed/16):1));}
 
  dust.forEach(function(d){if(d.life>0){d.life-=dt;d.m.position.x+=d.vx*dt;d.m.position.y+=d.vy*dt;d.m.position.z+=dt*3;var sc=1+(0.7-d.life)*2;d.m.scale.set(sc,sc,1);d.m.material.opacity=Math.max(0,d.life)*.55;if(d.life<=0)d.m.visible=false}});
- shadow.position.x=S.x;shadow.position.y=(S.roof>0?3.16:.04);
+ shadow.visible=S.mode!='menu';shadow.position.x=S.x;shadow.position.y=(S.roof>0?3.16:.04);
  var shs=Math.max(.3,1-(S.y-S.roof)*.2);shadow.scale.set(shs,shs,1);shadow.material.opacity=.55*shs;
  camX+=(S.x*.42-camX)*Math.min(1,dt*5);camY+=((4.2+S.y*.22)-camY)*Math.min(1,dt*4);camera.position.x=camX;camera.position.y=camY;camera.position.z=6.4;camera.lookAt(camX*1.2,1.1+S.y*.2,-12);var tf=58+Math.max(0,(S.speed-14))*.55;if(Math.abs(camera.fov-tf)>.05){camera.fov+=(tf-camera.fov)*Math.min(1,dt*2);camera.updateProjectionMatrix()}
  if(S.mode=='menu'){camera.position.set(0,2.2,5.4);camera.lookAt(0,.95,-1.5)}
