@@ -28,10 +28,10 @@ html,body{height:100%;overflow:hidden;background:#2b1055;font-family:'Fredoka','
 .overlay h1 .g{color:#4dff6a}.overlay p{font-family:Nunito,sans-serif;font-weight:800;margin:8px 0 16px;text-shadow:0 2px 6px #000}
 .bigbtn{font-family:inherit;font-size:26px;font-weight:800;color:#fff;background:linear-gradient(180deg,#5df06e,#1db954);border:3px solid #fff;border-radius:999px;padding:12px 46px;box-shadow:0 6px 0 #0d7a36,0 12px 24px rgba(0,0,0,.4);cursor:pointer}
 .bigbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #0d7a36}
-#menu{background-image:linear-gradient(180deg,rgba(20,10,50,.02) 35%,rgba(20,10,50,.82)),url('assets/poster.jpg?v=44');background-size:cover;background-position:center}
+#menu{background-image:linear-gradient(180deg,rgba(20,10,50,.02) 35%,rgba(20,10,50,.82)),url('assets/poster.jpg?v=45');background-size:cover;background-position:center}
 #over{display:none;background:rgba(20,10,50,.55)}
 
-#menu{justify-content:flex-start;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px calc(env(safe-area-inset-bottom,0px) + 16px);background-image:linear-gradient(180deg,rgba(10,20,60,.25),rgba(10,20,60,.05) 45%,rgba(10,20,60,.72)),url('assets/poster.jpg?v=44');background-size:cover;background-position:center 30%}
+#menu{justify-content:flex-start;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px calc(env(safe-area-inset-bottom,0px) + 16px);background-image:linear-gradient(180deg,rgba(10,20,60,.25),rgba(10,20,60,.05) 45%,rgba(10,20,60,.72)),url('assets/poster.jpg?v=45');background-size:cover;background-position:center 30%}
 .topbar{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .topbar .pill{font-size:clamp(14px,4vw,19px)}
 .gear{width:46px;height:46px;border-radius:14px;border:3px solid #fff;background:linear-gradient(180deg,#7dd7f5,#2ea8dd);font-size:22px;box-shadow:0 4px 0 rgba(0,0,0,.35)}
@@ -91,7 +91,7 @@ text-shadow:0 3px 0 #0e7490,0 6px 0 #155e75,0 10px 0 rgba(13,122,54,.9),0 16px 3
 </style></head><body>
 <div id="game"></div>
 <button id="pauseBtn" class="hud">⏸</button>
-<div id="scoreBox" class="hud"><span class="pill"><span id="mult">x1</span> ⭐ <span id="score">0</span></span><br><span class="pill" id="coinPill"><img class="coinIco" src="assets/coin.png?v=44" alt="coin"> <span id="coins">0</span> $MEMEMAN</span></div>
+<div id="scoreBox" class="hud"><span class="pill"><span id="mult">x1</span> ⭐ <span id="score">0</span></span><br><span class="pill" id="coinPill"><img class="coinIco" src="assets/coin.png?v=45" alt="coin"> <span id="coins">0</span> $MEMEMAN</span></div>
 <button id="musicBtn" aria-label="music on/off">🔊</button>
 <div id="lang"><button id="bID" class="on">ID</button><button id="bEN">EN</button></div>
 <div id="power" class="hud"></div><div id="toast"></div>
@@ -99,9 +99,9 @@ text-shadow:0 3px 0 #0e7490,0 6px 0 #155e75,0 10px 0 rgba(13,122,54,.9),0 16px 3
 <a id="wm" href="https://x.com/0xNitaRose" target="_blank" rel="noopener">Dibuat oleh @0xNitaRose · mememan.meme</a>
 <div id="menu" class="overlay">
 <div class="mtop">
- <div class="profile"><img src="assets/coin.png?v=44" alt="Meme Man"><div><div class="pname">MEMEMAN</div><div class="plevel">⭐ LEVEL <span id="levelNum">7</span> · $MEMEMAN <span id="livePrice">$0.0<sub>3</sub>39</span> <span id="liveChange" style="color:#4dff6a">▲ +46.75%</span></div><div class="xpbar"><i id="xpFill"></i></div></div></div>
+ <div class="profile"><img src="assets/coin.png?v=45" alt="Meme Man"><div><div class="pname">MEMEMAN</div><div class="plevel">⭐ LEVEL <span id="levelNum">7</span> · $MEMEMAN <span id="livePrice">$0.0<sub>3</sub>39</span> <span id="liveChange" style="color:#4dff6a">▲ +46.75%</span></div><div class="xpbar"><i id="xpFill"></i></div></div></div>
  <div class="counters">
-  <span class="counter"><img src="assets/coin.png?v=44" alt="coin"> <span id="menuCoins">12,450</span> $MEMEMAN <button class="plus" aria-label="add coins">+</button></span>
+  <span class="counter"><img src="assets/coin.png?v=45" alt="coin"> <span id="menuCoins">12,450</span> $MEMEMAN <button class="plus" aria-label="add coins">+</button></span>
   <span class="counter">🔑 <span id="menuKeys">3</span> <button class="plus" aria-label="add keys">+</button></span>
  </div>
 </div>
@@ -356,7 +356,7 @@ for(var pi=0;pi<22;pi++){[-1,1].forEach(function(side){
  var pr=pi%3==0?makeLamp(side):(pi%3==1?makeBench(side):makeSignPost(side,SIGNS[pi%SIGNS.length]));
  pr.position.z=4-pi*7.2-(side>0?3.4:0);scene.add(pr);props.push(pr)});}
 // player sprite (from behind)
-var laneFrom=0,laneTo=0,laneT=1,laneDur=.12,laneVel=0,bank=0,camX=0,camY=4.2;var texA=new THREE.TextureLoader().load('assets/back1.png?v=44');var texB=new THREE.TextureLoader().load('assets/back2.png?v=44');var tex=texA;var frameT=0,frameFlip=false,anticip=0,landT=0,prevX=0;var dust=[];
+var laneFrom=0,laneTo=0,laneT=1,laneDur=.12,laneVel=0,bank=0,camX=0,camY=4.2;var texA=new THREE.TextureLoader().load('assets/back1.png?v=45');var texB=new THREE.TextureLoader().load('assets/back2.png?v=45');var tex=texA;var frameT=0,frameFlip=false,anticip=0,landT=0,prevX=0;var dust=[];
 var player=new THREE.Mesh(new THREE.PlaneGeometry(2.15,2.9),new THREE.MeshBasicMaterial({map:tex,transparent:true,alphaTest:.08}));
 player.position.set(0,1.45,0);scene.add(player);
 var shadow=new THREE.Mesh(new THREE.CircleGeometry(.98,24),new THREE.MeshBasicMaterial({color:0x06130c,transparent:true,opacity:.52}));
@@ -381,14 +381,14 @@ function glbNormalize(mesh,tw,th,tl){
   g.userData.baseLen=tl;return g;
 }
 if(THREE.GLTFLoader){
-  new THREE.GLTFLoader().load('assets/subway-assets.glb?v=44',function(gltf){
+  new THREE.GLTFLoader().load('assets/subway-assets.glb?v=45',function(gltf){
     try{
       gltf.scene.updateMatrixWorld(true);
       var meshes=[];gltf.scene.traverse(function(o){if(o.isMesh)meshes.push(o)});
       meshes.forEach(function(m){
         var n=m.name||'';
-        if(n.indexOf('MovingTrain')>=0&&!glbTrain)glbTrain=glbNormalize(m,2.1,3.12,14);
-        else if(n.indexOf('Obstacles')>=0&&!glbObstacle)glbObstacle=glbNormalize(m,2.1,1.05,1.2);
+        /* original MEMEMAN trains: GLB train intentionally not used */
+        if(n.indexOf('Obstacles')>=0&&!glbObstacle)glbObstacle=glbNormalize(m,2.1,1.05,1.2);
       });
       console.log('GLB train/obstacle',!!glbTrain,!!glbObstacle);
     }catch(e){console.warn('GLB integrate failed, procedural fallback',e)}
@@ -448,7 +448,7 @@ function buildCape(hero){
   hero.userData.capeBase=capeGeo.attributes.position.array.slice();
 }
 if(THREE.GLTFLoader){
-  new THREE.GLTFLoader().load('assets/neon-runner.glb?v=44',function(gltf){
+  new THREE.GLTFLoader().load('assets/neon-runner.glb?v=45',function(gltf){
     try{
       hero=new THREE.Group();
       var wrap=new THREE.Group();wrap.add(gltf.scene);hero.add(wrap);
@@ -543,7 +543,7 @@ var TRAINCOL=[0x0fbfae,0xf04b52,0xffb020,0x3f8cff,0x22c55e,0xff7ab6];
 function trainSideTex(colCss,label){return canvasTex(1024,256,function(x){
  var grd=x.createLinearGradient(0,0,0,256);grd.addColorStop(0,'rgba(255,255,255,.34)');grd.addColorStop(.45,'rgba(255,255,255,0)');grd.addColorStop(1,'rgba(0,0,0,.28)');
  x.fillStyle=colCss;x.fillRect(0,0,1024,256);x.fillStyle=grd;x.fillRect(0,0,1024,256);
- x.fillStyle='#ffffff';x.fillRect(0,168,1024,20);x.fillStyle='#ffd43b';x.fillRect(0,192,1024,12);
+ x.fillStyle='#38bdf8';x.fillRect(0,160,1024,26);x.fillStyle='#ffffff';x.fillRect(0,190,1024,10); x.save();x.translate(512,88);x.beginPath();x.moveTo(-62,-42);x.lineTo(62,-42);x.lineTo(42,18);x.lineTo(0,68);x.lineTo(-42,18);x.closePath();x.fillStyle='#041e42';x.fill();x.lineWidth=9;x.strokeStyle='#5fd4f5';x.stroke();x.fillStyle='#5fd4f5';[[-14,-12],[12,24]].forEach(function(o){x.save();x.translate(o[0],o[1]);x.rotate(-.32);x.beginPath();x.ellipse(0,0,34,11,0,0,7);x.fill();x.restore();});x.restore();
  for(var i=0;i<7;i++){var wx=36+i*140;
   x.fillStyle='rgba(255,255,255,.95)';x.beginPath();x.roundRect(wx-5,42,104,92,18);x.fill();
   var wg=x.createLinearGradient(0,42,0,134);wg.addColorStop(0,'#dff6ff');wg.addColorStop(1,'#5db9e8');
@@ -576,13 +576,11 @@ function trainCap(z,front){
   ring.position.set(x,.95,front?.19:-.19);g.add(ring);});
  var bumper=cyl(.15,.15,1.9,0x343a40,0,.42,front?.16:-.16,g,14);bumper.rotation.z=Math.PI/2;
  g.position.z=z;return g;}
-function makeTrain(lane,len){if(glbTrain){var wrap=new THREE.Group();
-  var gg=glbTrain.clone(true);gg.scale.z*=len/gg.userData.baseLen;wrap.add(gg);
-  wrap.add(trainCap(len/2-.05,true));wrap.add(trainCap(-len/2+.05,false));
-  wrap.position.x=LANES[lane];return{mesh:wrap,lane:lane,len:len,type:'train'}}
- var g=new THREE.Group();var col=TRAINCOL[Math.floor(Math.random()*TRAINCOL.length)];
+function makeTrain(lane,len){
+ // Original procedural MEMEMAN train (no Sketchfab train): navy/sky, emblem
+ var g=new THREE.Group();var col=[0x0b2a6b,0x123a8a,0x0a4d8c][Math.floor(Math.random()*3)];
  var css='#'+col.toString(16).padStart(6,'0');
- var label=Math.random()<.5?'$MEMEMAN EXPRESS':'BEAR EXPRESS';
+ var label='$MEMEMAN EXPRESS';
  var bodyLen=len-1.1,bodyZ=-.55;
  box(2.05,2.15,bodyLen,col,0,1.62,bodyZ,g);
  [-1,1].forEach(function(sx){[-1,1].forEach(function(sz){
@@ -590,9 +588,9 @@ function makeTrain(lane,len){if(glbTrain){var wrap=new THREE.Group();
  var sideMat=new THREE.MeshPhongMaterial({map:trainSideTex(css,label),shininess:14,specular:0x444455});
  [-1,1].forEach(function(sx){var sp=new THREE.Mesh(new THREE.PlaneGeometry(bodyLen,2.15),sideMat);
    sp.position.set(sx*1.04,1.62,bodyZ);sp.rotation.y=sx>0?Math.PI/2:-Math.PI/2;sp.receiveShadow=true;g.add(sp);});
- var roof=cyl(1.06,1.06,bodyLen,0xf4f7fa,0,2.62,bodyZ,g,24);
+ var roof=cyl(1.06,1.06,bodyLen,0x7dd3fc,0,2.62,bodyZ,g,24);
  roof.rotation.x=Math.PI/2;roof.scale.set(1,1,.42);
- box(1.45,.18,bodyLen,0xe7edf3,0,3.03,bodyZ,g);
+ box(1.45,.18,bodyLen,0xe0f2fe,0,3.03,bodyZ,g);
  for(var vz=bodyZ-bodyLen/2+1.6;vz<bodyZ+bodyLen/2-1;vz+=3.1){
    var vent=cyl(.3,.36,.3,0xc9d4de,(Math.random()-.5)*.7,3.18,vz,g,14);vent.scale.z=1.5;}
  var nose=sph(1,col,0,1.62,len/2-.62,g);nose.scale.set(1.03,1.16,.62);
@@ -602,7 +600,7 @@ function makeTrain(lane,len){if(glbTrain){var wrap=new THREE.Group();
  var front=new THREE.Mesh(new THREE.PlaneGeometry(1.8,.5),
    new THREE.MeshBasicMaterial({map:signTex(label,'#123524','#ffe14d')}));
  front.position.set(0,2.66,len/2-.18);front.rotation.x=-.22;g.add(front);
- [-.62,.62].forEach(function(x){var lamp=sph(.17,0xfff3bf,x,.92,len/2-.08,g);
+ var emb=new THREE.Mesh(new THREE.CircleGeometry(.34,28),new THREE.MeshBasicMaterial({map:coinTex,transparent:true}));emb.position.set(0,1.55,len/2+.02);g.add(emb);[-.62,.62].forEach(function(x){var lamp=sph(.17,0xfff3bf,x,.92,len/2-.08,g);
    lamp.material=new THREE.MeshBasicMaterial({color:0xfff0b3});
    var ring=new THREE.Mesh(new THREE.TorusGeometry(.18,.035,8,20),mat(0x343a40));
    ring.position.set(x,.92,len/2-.02);g.add(ring);});
@@ -630,7 +628,7 @@ function makeRamp(lane){var g=new THREE.Group();var geo=new THREE.BufferGeometry
  geo.setAttribute('position',new THREE.BufferAttribute(v,3));geo.computeVertexNormals();
  var m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:0x12b5a5,side:THREE.DoubleSide}));m.castShadow=true;g.add(m);
  g.position.x=LANES[lane];return{mesh:g,lane:lane,len:4.4,type:'ramp'}}
-var coinTex=new THREE.TextureLoader().load('assets/coin.png?v=44');
+var coinTex=new THREE.TextureLoader().load('assets/coin.png?v=45');
 var coinFaceGeo=new THREE.CircleGeometry(.4,28);
 var coinFaceMat=new THREE.MeshBasicMaterial({map:coinTex,transparent:true,side:THREE.DoubleSide});
 var coinRimGeo=new THREE.TorusGeometry(.4,.065,10,28);
@@ -684,7 +682,7 @@ function gameOver(){if(S.shield>0){S.shield=0;toast('🛡️');obstacles=obstacl
  S.mode='over';document.getElementById('scoreBox').style.display='none';var sc=Math.floor(S.score);if(sc>best){best=sc;localStorage.setItem('mm_best',best)}
  var xpGain=Math.max(0,Math.floor(sc/100)+Math.floor(S.dist/50)-(S.xpAwarded||0));S.xpAwarded=(S.xpAwarded||0)+xpGain;addXP(xpGain);var lvNow=levelInfo(totalXP).level;
  document.getElementById('overTitle').textContent=T('over');
- document.getElementById('overStats').innerHTML='⭐ '+T('score')+': <b>'+sc+'</b> · <img class="coinIco" src="assets/coin.png?v=44"> '+S.coins+' '+T('coins')+' · 📏 '+Math.floor(S.dist)+'m · ✨ +'+(xpGain+S.coins*5)+' XP · ⭐ LEVEL '+lvNow+'<br>⭐ '+T('best')+': '+best;
+ document.getElementById('overStats').innerHTML='⭐ '+T('score')+': <b>'+sc+'</b> · <img class="coinIco" src="assets/coin.png?v=45"> '+S.coins+' '+T('coins')+' · 📏 '+Math.floor(S.dist)+'m · ✨ +'+(xpGain+S.coins*5)+' XP · ⭐ LEVEL '+lvNow+'<br>⭐ '+T('best')+': '+best;
  document.getElementById('reviveBtn').style.display=totalKeys>0?'block':'none';document.getElementById('over').style.display='flex';applyLang()}
 function updateHUD(){var flying=S.jetpack>0;coinsArr.forEach(function(c){c.visible=!flying||!!c.userData.air});powers.forEach(function(p){p.mesh.visible=!flying});document.getElementById('score').textContent=Math.floor(S.score);
  document.getElementById('coins').textContent=fmtCoins(totalCoins);document.getElementById('mult').textContent='x'+S.mult;
