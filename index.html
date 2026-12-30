@@ -276,7 +276,8 @@ var pendingEntry=null,savedEntryId=null;
 function escHtml(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var onlineBoard=[],onlineState='loading'; // v70: best-effort online board, local fallback
 function displayBoard(){return (onlineState=='online'&&onlineBoard.length)?onlineBoard:board}
-function boardNoteText(){if(onlineState=='online')return lang=='id'?'🌐 Online · semua pemain':'🌐 Online · all players';
+function boardNoteText(){if(onlineState=='online'&&onlineBoard.length)return lang=='id'?'🌐 Online · semua pemain':'🌐 Online · all players';
+ if(onlineState=='online')return lang=='id'?'🌐 Online siap · skor di HP ini':'🌐 Online ready · scores on this device';
  if(onlineState=='loading')return '🌐 …';
  return lang=='id'?'Di HP ini · bagikan skormu 📤':'On this device · share your score 📤'}
 function boardRows(limit){var list=displayBoard();if(!list.length)return '<li class="empty">'+T('boardEmpty')+'</li>';
