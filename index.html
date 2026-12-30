@@ -27,10 +27,10 @@ html,body{height:100%;overflow:hidden;background:#2b1055;font-family:'Fredoka','
 .overlay h1 .g{color:#4dff6a}.overlay p{font-family:Nunito,sans-serif;font-weight:800;margin:8px 0 16px;text-shadow:0 2px 6px #000}
 .bigbtn{font-family:inherit;font-size:26px;font-weight:800;color:#fff;background:linear-gradient(180deg,#5df06e,#1db954);border:3px solid #fff;border-radius:999px;padding:12px 46px;box-shadow:0 6px 0 #0d7a36,0 12px 24px rgba(0,0,0,.4);cursor:pointer}
 .bigbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #0d7a36}
-#menu{background-image:linear-gradient(180deg,rgba(20,10,50,.02) 35%,rgba(20,10,50,.82)),url('assets/poster.jpg?v=29');background-size:cover;background-position:center}
+#menu{background-image:linear-gradient(180deg,rgba(20,10,50,.02) 35%,rgba(20,10,50,.82)),url('assets/poster.jpg?v=31');background-size:cover;background-position:center}
 #over{display:none;background:rgba(20,10,50,.55)}
 
-#menu{justify-content:flex-start;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px calc(env(safe-area-inset-bottom,0px) + 16px);background-image:linear-gradient(180deg,rgba(10,20,60,.25),rgba(10,20,60,.05) 45%,rgba(10,20,60,.72)),url('assets/poster.jpg?v=29');background-size:cover;background-position:center 30%}
+#menu{justify-content:flex-start;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px calc(env(safe-area-inset-bottom,0px) + 16px);background-image:linear-gradient(180deg,rgba(10,20,60,.25),rgba(10,20,60,.05) 45%,rgba(10,20,60,.72)),url('assets/poster.jpg?v=31');background-size:cover;background-position:center 30%}
 .topbar{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .topbar .pill{font-size:clamp(14px,4vw,19px)}
 .gear{width:46px;height:46px;border-radius:14px;border:3px solid #fff;background:linear-gradient(180deg,#7dd7f5,#2ea8dd);font-size:22px;box-shadow:0 4px 0 rgba(0,0,0,.35)}
@@ -90,7 +90,7 @@ text-shadow:0 3px 0 #0e7490,0 6px 0 #155e75,0 10px 0 rgba(13,122,54,.9),0 16px 3
 </style></head><body>
 <div id="game"></div>
 <button id="pauseBtn" class="hud">⏸</button>
-<div id="scoreBox" class="hud"><span class="pill"><span id="mult">x1</span> ⭐ <span id="score">0</span></span><br><span class="pill" id="coinPill"><img class="coinIco" src="assets/coin.png?v=29" alt="coin"> <span id="coins">0</span> $MEMEMAN</span></div>
+<div id="scoreBox" class="hud"><span class="pill"><span id="mult">x1</span> ⭐ <span id="score">0</span></span><br><span class="pill" id="coinPill"><img class="coinIco" src="assets/coin.png?v=31" alt="coin"> <span id="coins">0</span> $MEMEMAN</span></div>
 <button id="musicBtn" aria-label="music on/off">🔊</button>
 <div id="lang"><button id="bID" class="on">ID</button><button id="bEN">EN</button></div>
 <div id="power" class="hud"></div><div id="toast"></div>
@@ -98,14 +98,13 @@ text-shadow:0 3px 0 #0e7490,0 6px 0 #155e75,0 10px 0 rgba(13,122,54,.9),0 16px 3
 <a id="wm" href="https://x.com/0xNitaRose" target="_blank" rel="noopener">Dibuat oleh @0xNitaRose · mememan.meme</a>
 <div id="menu" class="overlay">
 <div class="mtop">
- <div class="profile"><img src="assets/coin.png?v=29" alt="Meme Man"><div><div class="pname">MEMEMAN</div><div class="plevel">⭐ LEVEL 7 · $MEMEMAN $0.0<sub>3</sub>39 <span style="color:#4dff6a">▲ +46.75%</span></div><div class="xpbar"><i></i></div></div></div>
+ <div class="profile"><img src="assets/coin.png?v=31" alt="Meme Man"><div><div class="pname">MEMEMAN</div><div class="plevel">⭐ LEVEL 7 · $MEMEMAN $0.0<sub>3</sub>39 <span style="color:#4dff6a">▲ +46.75%</span></div><div class="xpbar"><i></i></div></div></div>
  <div class="counters">
-  <span class="counter"><img src="assets/coin.png?v=29" alt="coin"> 12,450 $MEMEMAN <button class="plus" aria-label="add coins">+</button></span>
+  <span class="counter"><img src="assets/coin.png?v=31" alt="coin"> 12,450 $MEMEMAN <button class="plus" aria-label="add coins">+</button></span>
   <span class="counter">🔑 3 <button class="plus" aria-label="add keys">+</button></span>
  </div>
 </div>
 <h1 class="gtitle">MEME<span class="y">MAN</span><br><span class="g">SURFER</span></h1>
-<div class="tagline">Hold $MEMEMAN · Earn $MEMEMAN 💙</div>
 <div class="mstage">
  <div class="sidebtns left">
   <button class="sidebtn"><span class="ico" style="background:linear-gradient(180deg,#fda4af,#e11d48)">🎉</span><span id="mEvent">Event</span></button>
@@ -340,7 +339,7 @@ for(var pi=0;pi<22;pi++){[-1,1].forEach(function(side){
  var pr=pi%3==0?makeLamp(side):(pi%3==1?makeBench(side):makeSignPost(side,SIGNS[pi%SIGNS.length]));
  pr.position.z=4-pi*7.2-(side>0?3.4:0);scene.add(pr);props.push(pr)});}
 // player sprite (from behind)
-var laneFrom=0,laneTo=0,laneT=1,camX=0,camY=4.2;var texA=new THREE.TextureLoader().load('assets/back1.png?v=29');var texB=new THREE.TextureLoader().load('assets/back2.png?v=29');var tex=texA;var frameT=0,frameFlip=false,anticip=0,landT=0,prevX=0;var dust=[];
+var laneFrom=0,laneTo=0,laneT=1,camX=0,camY=4.2;var texA=new THREE.TextureLoader().load('assets/back1.png?v=31');var texB=new THREE.TextureLoader().load('assets/back2.png?v=31');var tex=texA;var frameT=0,frameFlip=false,anticip=0,landT=0,prevX=0;var dust=[];
 var player=new THREE.Mesh(new THREE.PlaneGeometry(2.15,2.9),new THREE.MeshBasicMaterial({map:tex,transparent:true,alphaTest:.08}));
 player.position.set(0,1.45,0);scene.add(player);
 var shadow=new THREE.Mesh(new THREE.CircleGeometry(.98,24),new THREE.MeshBasicMaterial({color:0x06130c,transparent:true,opacity:.52}));
@@ -365,7 +364,7 @@ function glbNormalize(mesh,tw,th,tl){
   g.userData.baseLen=tl;return g;
 }
 if(THREE.GLTFLoader){
-  new THREE.GLTFLoader().load('assets/subway-assets.glb?v=29',function(gltf){
+  new THREE.GLTFLoader().load('assets/subway-assets.glb?v=31',function(gltf){
     try{
       gltf.scene.updateMatrixWorld(true);
       var meshes=[];gltf.scene.traverse(function(o){if(o.isMesh)meshes.push(o)});
@@ -409,7 +408,7 @@ function buildCape(hero){
   c.restore();
   var capeTex=new THREE.CanvasTexture(capeCanvas);capeTex.encoding=THREE.sRGBEncoding;
   capeTex.anisotropy=4;
-  var capeGeo=new THREE.PlaneGeometry(.52,.72,14,20);
+  var capeGeo=new THREE.PlaneGeometry(.46,.72,14,20);
   (function(){var pos=capeGeo.attributes.position;
     for(var i=0;i<pos.count;i++){var x=pos.getX(i),y=pos.getY(i);
       var t=(.36-y)/.72;
@@ -434,7 +433,7 @@ function buildCape(hero){
   hero.userData.capeBase=capeGeo.attributes.position.array.slice();
 }
 if(THREE.GLTFLoader){
-  new THREE.GLTFLoader().load('assets/neon-runner.glb?v=30',function(gltf){
+  new THREE.GLTFLoader().load('assets/neon-runner.glb?v=31',function(gltf){
     try{
       hero=new THREE.Group();
       var wrap=new THREE.Group();wrap.add(gltf.scene);hero.add(wrap);
@@ -602,7 +601,7 @@ function makeRamp(lane){var g=new THREE.Group();var geo=new THREE.BufferGeometry
  geo.setAttribute('position',new THREE.BufferAttribute(v,3));geo.computeVertexNormals();
  var m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:0x12b5a5,side:THREE.DoubleSide}));m.castShadow=true;g.add(m);
  g.position.x=LANES[lane];return{mesh:g,lane:lane,len:4.4,type:'ramp'}}
-var coinTex=new THREE.TextureLoader().load('assets/coin.png?v=29');
+var coinTex=new THREE.TextureLoader().load('assets/coin.png?v=31');
 var coinFaceGeo=new THREE.CircleGeometry(.4,28);
 var coinFaceMat=new THREE.MeshBasicMaterial({map:coinTex,transparent:true,side:THREE.DoubleSide});
 var coinRimGeo=new THREE.TorusGeometry(.4,.065,10,28);
@@ -637,7 +636,7 @@ function start(){reset();S.mode='play';document.getElementById('menu').style.dis
 function gameOver(){if(S.shield>0){S.shield=0;toast('🛡️');obstacles=obstacles.filter(function(o){if(Math.abs(o.mesh.position.z)<7){scene.remove(o.mesh);return false}return true});return}
  S.mode='over';var sc=Math.floor(S.score);if(sc>best){best=sc;localStorage.setItem('mm_best',best)}
  document.getElementById('overTitle').textContent=T('over');
- document.getElementById('overStats').innerHTML='⭐ '+T('score')+': <b>'+sc+'</b> · <img class="coinIco" src="assets/coin.png?v=29"> '+S.coins+' '+T('coins')+' · 📏 '+Math.floor(S.dist)+'m<br>⭐ '+T('best')+': '+best;
+ document.getElementById('overStats').innerHTML='⭐ '+T('score')+': <b>'+sc+'</b> · <img class="coinIco" src="assets/coin.png?v=31"> '+S.coins+' '+T('coins')+' · 📏 '+Math.floor(S.dist)+'m<br>⭐ '+T('best')+': '+best;
  document.getElementById('over').style.display='flex';applyLang()}
 function updateHUD(){document.getElementById('score').textContent=Math.floor(S.score);
  document.getElementById('coins').textContent=S.coins;document.getElementById('mult').textContent='x'+S.mult;
@@ -671,17 +670,17 @@ function updateCape(dt){
   var roll=S.roll>0?1:0;
   // Anchor points ON the arms: blend upper-arm joint -> elbow (35%) so the
   // cape top edge swings with each arm while running, jumping and ducking.
-  var aL=new THREE.Vector3(-.26,1.48,-.14),aR=new THREE.Vector3(.26,1.48,-.14);
+  var aL=new THREE.Vector3(-.21,1.62,-.08),aR=new THREE.Vector3(.21,1.62,-.08);
   if(bones&&bones.uaL&&bones.uaR){
     hero.updateMatrixWorld(true);
     function anchor(ua,fa,hand,out){
       ua.getWorldPosition(out);
       var e=new THREE.Vector3();(fa||ua).getWorldPosition(e);
       var h=new THREE.Vector3();(hand||fa||ua).getWorldPosition(h);
-      out.lerp(e,.45).lerp(h,.18); // strongly follow arm/hand swing
+      out.lerp(e,.22).lerp(h,.08); // follow arm swing, stay up at shoulder
       hero.worldToLocal(out);
-      out.z-=.13;out.y-=.01; // sit on the back of the shoulder/arm
-      out.x*=.82; // keep cape width sane while following swing
+      out.z-=.05;out.y+=.13; // just above arms, tight to back/arms
+      out.x*=.68; // narrow, tight to arms
       return out;}
     anchor(bones.uaL,bones.faL,bones.handL,aL);
     anchor(bones.uaR,bones.faR,bones.handR,aR);
@@ -695,7 +694,7 @@ function updateCape(dt){
   for(var i=0;i<pos.count;i++){
     var bx=base[i*3],by=base[i*3+1];
     var t=Math.max(0,Math.min(1,(.36-by)/.72));
-    var u=Math.max(0,Math.min(1,bx/.52+.5));
+    var u=Math.max(0,Math.min(1,bx/.46+.5));
     // top row (t=0) exactly on the arm-anchor line; influence decays down cloth
     var ax=aL.x+(aR.x-aL.x)*u, ay=aL.y+(aR.y-aL.y)*u, az=aL.z+(aR.z-aL.z)*u;
     var follow=Math.pow(1-t,1.35); // strong near shoulders, cloth lag below
@@ -707,8 +706,8 @@ function updateCape(dt){
         -capeVelX*.085*t*t+Math.sin(S.time*8-t*6)*.045*t+sway*.35,
       ay*follow+(mid.y-.72*t)*(1-follow)
         +Math.sin(S.time*(10+flow*5)-t*7+bx*2.5)*.07*t*t+(roll?.16*t:0),
-      az*follow+(-.14)*(1-follow)-(.03+.2*t*t)*flow+wave*.7+wave2*.7-air*.22*t
-        +(az+.14)*t*.55);
+      az*follow+(-.08)*(1-follow)-(.03+.2*t*t)*flow+wave*.7+wave2*.7-air*.22*t
+        +(az+.08)*t*.55);
   }
   pos.needsUpdate=true;mesh.geometry.computeVertexNormals();
   hero.userData.cape.position.set(0,0,0);hero.userData.cape.quaternion.identity();
