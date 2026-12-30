@@ -409,31 +409,32 @@ function buildCape(hero){
   c.restore();
   var capeTex=new THREE.CanvasTexture(capeCanvas);capeTex.encoding=THREE.sRGBEncoding;
   capeTex.anisotropy=4;
-  var capeGeo=new THREE.PlaneGeometry(.62,.82,14,20);
+  var capeGeo=new THREE.PlaneGeometry(.52,.72,14,20);
   (function(){var pos=capeGeo.attributes.position;
     for(var i=0;i<pos.count;i++){var x=pos.getX(i),y=pos.getY(i);
-      var t=(.41-y)/.82;
+      var t=(.36-y)/.72;
       pos.setX(i,x*(.8+.38*t));
       if(t>.97)pos.setY(i,y+Math.abs(x)*.1);}})();
   var cape=new THREE.Mesh(capeGeo,
     new THREE.MeshPhongMaterial({map:capeTex,side:THREE.DoubleSide,shininess:12,specular:0x224466}));
-  cape.castShadow=true;cape.frustumCulled=false;cape.position.y=-.41;
+  cape.castShadow=true;cape.frustumCulled=false;cape.position.set(0,0,0);
   var capeGroup=new THREE.Group();
-  capeGroup.position.set(0,1.48,-.16);capeGroup.rotation.x=.14;
+  capeGroup.position.set(0,0,0);capeGroup.rotation.set(0,0,0); // vertices anchored to arm bones in hero space
   capeGroup.add(cape);
   var collar=new THREE.Mesh(new THREE.TorusGeometry(.23,.045,10,24,Math.PI),
     new THREE.MeshPhongMaterial({color:0x0b3d91,shininess:20}));
-  collar.position.set(0,.02,.02);collar.rotation.x=Math.PI/2;capeGroup.add(collar);
+  collar.position.set(0,1.5,-.1);hero.userData.capeCollar=collar;collar.rotation.x=Math.PI/2;capeGroup.add(collar);
+  hero.userData.capeClasps=[];
   [-.25,.25].forEach(function(cx){
     var clasp=new THREE.Mesh(new THREE.SphereGeometry(.055,14,12),
       new THREE.MeshPhongMaterial({color:0xffc400,shininess:80,specular:0xffffff}));
-    clasp.position.set(cx,0,.02);capeGroup.add(clasp);});
+    clasp.position.set(cx,1.48,-.14);capeGroup.add(clasp);hero.userData.capeClasps.push(clasp);});
   hero.add(capeGroup);
   hero.userData.cape=capeGroup;hero.userData.capeMesh=cape;
   hero.userData.capeBase=capeGeo.attributes.position.array.slice();
 }
 if(THREE.GLTFLoader){
-  new THREE.GLTFLoader().load('assets/neon-runner.glb?v=29',function(gltf){
+  new THREE.GLTFLoader().load('assets/neon-runner.glb?v=30',function(gltf){
     try{
       hero=new THREE.Group();
       var wrap=new THREE.Group();wrap.add(gltf.scene);hero.add(wrap);
@@ -475,9 +476,19 @@ if(THREE.GLTFLoader){
       // Cape rig: chest + shoulder bones drive cape position/pitch each frame
       var bones={};
       gltf.scene.traverse(function(o){
-        if(o.name==='DEF-spine.003_0130')bones.chest=o;
-        if(o.name==='DEF-shoulder.L_0131')bones.shL=o;
-        if(o.name==='DEF-shoulder.R_0135')bones.shR=o;});
+        // GLTFLoader sanitizes bone names (dots/underscores stripped), so
+        // match on letters only: DEFupperarmL0132 etc.
+        var n=(o.name||'').replace(/[^a-zA-Z]/g,'');
+        if(n==='DEFspine')bones.chest=o;
+        if(n==='DEFshoulderL')bones.shL=o;
+        if(n==='DEFshoulderR')bones.shR=o;
+        if(n==='DEFupperarmL')bones.uaL=o;
+        if(n==='DEFupperarmR')bones.uaR=o;
+        if(n==='DEFforearmL')bones.faL=o;
+        if(n==='DEFforearmR')bones.faR=o;
+        if(n==='DEFhandL')bones.handL=o;
+        if(n==='DEFhandR')bones.handR=o;});
+      console.log('cape bones',Object.keys(bones).join(','));
       hero.userData.bones=bones;
       hero.updateMatrixWorld(true);
       if(bones.chest&&bones.shL&&bones.shR){
@@ -651,43 +662,56 @@ function collides(type,py,roll,roof){if(type=='train')return py<2.6;if(type=='lo
 var capeVelX=0,prevHeroX=0;
 function updateCape(dt){
   if(!hero||!hero.userData.capeMesh)return;
-  var mesh=hero.userData.capeMesh,base=hero.userData.capeBase;
+  var mesh=hero.userData.capeMesh,base=hero.userData.capeBase,bones=hero.userData.bones;
   var pos=mesh.geometry.attributes.position;
   var instVel=dt>0?(S.x-prevHeroX)/dt:0;prevHeroX=S.x;
   capeVelX+=(Math.max(-8,Math.min(8,instVel))-capeVelX)*Math.min(1,dt*7);
   var flow=S.mode=='play'?Math.max(.8,S.speed/13):.5;
   var air=S.vy>1?.35:(S.vy<-2?-.25:0);
   var roll=S.roll>0?1:0;
+  // Anchor points ON the arms: blend upper-arm joint -> elbow (35%) so the
+  // cape top edge swings with each arm while running, jumping and ducking.
+  var aL=new THREE.Vector3(-.26,1.48,-.14),aR=new THREE.Vector3(.26,1.48,-.14);
+  if(bones&&bones.uaL&&bones.uaR){
+    hero.updateMatrixWorld(true);
+    function anchor(ua,fa,hand,out){
+      ua.getWorldPosition(out);
+      var e=new THREE.Vector3();(fa||ua).getWorldPosition(e);
+      var h=new THREE.Vector3();(hand||fa||ua).getWorldPosition(h);
+      out.lerp(e,.45).lerp(h,.18); // strongly follow arm/hand swing
+      hero.worldToLocal(out);
+      out.z-=.13;out.y-=.01; // sit on the back of the shoulder/arm
+      out.x*=.82; // keep cape width sane while following swing
+      return out;}
+    anchor(bones.uaL,bones.faL,bones.handL,aL);
+    anchor(bones.uaR,bones.faR,bones.handR,aR);
+    if(aL.x>aR.x){var sw=aL;aL=aR;aR=sw;}
+  }
+  var mid=aL.clone().add(aR).multiplyScalar(.5);
+  if(hero.userData.capeCollar){hero.userData.capeCollar.position.copy(mid).y+=.03;
+    hero.userData.capeCollar.rotation.z=Math.atan2(aR.y-aL.y,aR.x-aL.x);}
+  if(hero.userData.capeClasps){hero.userData.capeClasps[0].position.copy(aL);
+    hero.userData.capeClasps[1].position.copy(aR);}
   for(var i=0;i<pos.count;i++){
     var bx=base[i*3],by=base[i*3+1];
-    var t=Math.max(0,Math.min(1,(.41-by)/.82));
-    var wave=Math.sin(S.time*(9+flow*6)-t*8.5+bx*3.6)*.14*t;
-    var wave2=Math.sin(S.time*(15+flow*5)-t*13-bx*6)*.06*t;
+    var t=Math.max(0,Math.min(1,(.36-by)/.72));
+    var u=Math.max(0,Math.min(1,bx/.52+.5));
+    // top row (t=0) exactly on the arm-anchor line; influence decays down cloth
+    var ax=aL.x+(aR.x-aL.x)*u, ay=aL.y+(aR.y-aL.y)*u, az=aL.z+(aR.z-aL.z)*u;
+    var follow=Math.pow(1-t,1.35); // strong near shoulders, cloth lag below
+    var wave=Math.sin(S.time*(9+flow*6)-t*8.5+bx*3.6)*.13*t;
+    var wave2=Math.sin(S.time*(15+flow*5)-t*13-bx*6)*.055*t;
+    var sway=(aL.y-aR.y)*1.6*t; // arm-swing twist propagates down the cape
     pos.setXYZ(i,
-      bx*(1+roll*.34*t+Math.sin(S.time*7-t*6)*.05*t)-capeVelX*.085*t*t+Math.sin(S.time*8-t*6)*.05*t,
-      by+Math.sin(S.time*(10+flow*5)-t*7+bx*2.5)*.075*t*t+(roll?.2*t:0)+(hero.userData.bodyBob||0)*t,
-      -(.02+.18*t*t)*flow+wave*.7+wave2*.7-air*.22*t);
+      ax*(0.25+0.75*follow)+bx*(1+roll*.3*t)*(1-follow*.55)
+        -capeVelX*.085*t*t+Math.sin(S.time*8-t*6)*.045*t+sway*.35,
+      ay*follow+(mid.y-.72*t)*(1-follow)
+        +Math.sin(S.time*(10+flow*5)-t*7+bx*2.5)*.07*t*t+(roll?.16*t:0),
+      az*follow+(-.14)*(1-follow)-(.03+.2*t*t)*flow+wave*.7+wave2*.7-air*.22*t
+        +(az+.14)*t*.55);
   }
   pos.needsUpdate=true;mesh.geometry.computeVertexNormals();
-  var cape=hero.userData.cape,bones=hero.userData.bones;
-  var flutter=new THREE.Quaternion().setFromEuler(new THREE.Euler(
-    flow*.1+air*.3+Math.sin(S.time*9)*.05+(hero.userData.bodyLean||0)*.5,0,
-    Math.max(-.35,Math.min(.35,-capeVelX*.05))+Math.sin(S.time*6.5)*.04));
-  if(bones&&bones.chest&&hero.userData.capeQ0){
-    hero.updateMatrixWorld(true);
-    var wq=new THREE.Quaternion(),hq=new THREE.Quaternion();
-    hero.getWorldQuaternion(hq);bones.chest.getWorldQuaternion(wq);
-    var qLocal=hq.invert().multiply(wq);
-    var delta=qLocal.multiply(hero.userData.capeQ0.clone().invert());
-    if(roll)delta.slerp(new THREE.Quaternion(),.55);
-    cape.quaternion.copy(delta).multiply(hero.userData.capeBaseQuat).multiply(flutter);
-    var mid=new THREE.Vector3(),tmp=new THREE.Vector3();
-    bones.shL.getWorldPosition(mid);bones.shR.getWorldPosition(tmp);mid.add(tmp).multiplyScalar(.5);
-    var midLocal=hero.worldToLocal(mid);
-    cape.position.copy(hero.userData.capeBasePos).add(midLocal.sub(hero.userData.capeMid0));
-  }else{
-    cape.quaternion.copy(new THREE.Quaternion().setFromEuler(new THREE.Euler(.14,0,0))).multiply(flutter);
-  }
+  hero.userData.cape.position.set(0,0,0);hero.userData.cape.quaternion.identity();
 }
 var clock=new THREE.Clock();
 function frame(){requestAnimationFrame(frame);var dt=Math.min(clock.getDelta(),.05);S.time+=dt;
@@ -764,12 +788,12 @@ function frame(){requestAnimationFrame(frame);var dt=Math.min(clock.getDelta(),.
    hero.userData.bodyBob=(S.mode=='play'&&grounded&&S.roll<=0)?Math.abs(Math.sin(S.time*(4+S.speed*.5)))*.045:0;
    hero.userData.bodyLean=S.vy>1?-.1:(S.vy<-2?.18:0);
    if(hero.userData.wrap){var baseSc=hero.userData.wrapScale0||hero.userData.wrap.scale.x;
-     var targetSY=baseSc*(S.roll>0?.64:1);
+     var targetSY=baseSc; // no duck squash: real Roll clip
      hero.userData.wrap.scale.y+=(targetSY-hero.userData.wrap.scale.y)*Math.min(1,dt*14);
      hero.userData.wrap.scale.x=hero.userData.wrap.scale.z=baseSc;}
    if(jumpAir>=0)jumpAir+=dt;
    if(S.mode=='menu'||S.mode=='over')heroPlay('Idle');
-   else if(S.roll>0){heroPlay('Sprint');if(heroActions.Sprint)heroActions.Sprint.timeScale=S.speed/9;}
+   else if(S.roll>0){heroPlay('Roll',true,1/.62);} // rolling somersault like before
    else if(jumpAir>=0&&jumpAir<JUMP_DUR+.05&&S.y>S.roof+.02){/* Jump clip already synced to parabola */}
    else if(!grounded&&S.vy<-1)heroPlay('Fall');
    else if(!grounded&&S.vy>1)heroPlay('Jump',true,.833/JUMP_DUR);
