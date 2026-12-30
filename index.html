@@ -1,11 +1,11 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<title>MEMEMAN Surfer v7 — $MEMEMAN $STONK</title>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+<title>MEMEMAN Surfer v12 — $MEMEMAN $STONK</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Fredoka:wght@500;600;700&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden;background:#2b1055;font-family:'Baloo 2','Nunito',system-ui,sans-serif;touch-action:none}
+html,body{height:100%;overflow:hidden;background:#2b1055;font-family:'Fredoka','Baloo 2','Nunito',system-ui,sans-serif;touch-action:none}
 #game{position:fixed;inset:0}canvas{display:block}
 .hud{position:fixed;z-index:5;color:#fff;pointer-events:none;text-shadow:0 2px 0 rgba(0,0,0,.35)}
 #pauseBtn{top:calc(env(safe-area-inset-top,0px) + 10px);left:10px;width:52px;height:52px;border-radius:14px;background:linear-gradient(180deg,#7dd7f5,#2ea8dd);border:3px solid #fff;box-shadow:0 4px 0 rgba(0,0,0,.3);font-size:22px;color:#fff;pointer-events:auto;cursor:pointer}
@@ -26,10 +26,10 @@ html,body{height:100%;overflow:hidden;background:#2b1055;font-family:'Baloo 2','
 .overlay h1 .g{color:#4dff6a}.overlay p{font-family:Nunito,sans-serif;font-weight:800;margin:8px 0 16px;text-shadow:0 2px 6px #000}
 .bigbtn{font-family:inherit;font-size:26px;font-weight:800;color:#fff;background:linear-gradient(180deg,#5df06e,#1db954);border:3px solid #fff;border-radius:999px;padding:12px 46px;box-shadow:0 6px 0 #0d7a36,0 12px 24px rgba(0,0,0,.4);cursor:pointer}
 .bigbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #0d7a36}
-#menu{background-image:linear-gradient(180deg,rgba(20,10,50,.02) 35%,rgba(20,10,50,.82)),url('assets/poster.jpg?v=7');background-size:cover;background-position:center}
+#menu{background-image:linear-gradient(180deg,rgba(20,10,50,.02) 35%,rgba(20,10,50,.82)),url('assets/poster.jpg?v=12');background-size:cover;background-position:center}
 #over{display:none;background:rgba(20,10,50,.55)}
 
-#menu{justify-content:flex-start;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px calc(env(safe-area-inset-bottom,0px) + 16px);background-image:linear-gradient(180deg,rgba(10,20,60,.25),rgba(10,20,60,.05) 45%,rgba(10,20,60,.72)),url('assets/poster.jpg?v=7');background-size:cover;background-position:center 30%}
+#menu{justify-content:flex-start;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px calc(env(safe-area-inset-bottom,0px) + 16px);background-image:linear-gradient(180deg,rgba(10,20,60,.25),rgba(10,20,60,.05) 45%,rgba(10,20,60,.72)),url('assets/poster.jpg?v=12');background-size:cover;background-position:center 30%}
 .topbar{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .topbar .pill{font-size:clamp(14px,4vw,19px)}
 .gear{width:46px;height:46px;border-radius:14px;border:3px solid #fff;background:linear-gradient(180deg,#7dd7f5,#2ea8dd);font-size:22px;box-shadow:0 4px 0 rgba(0,0,0,.35)}
@@ -49,31 +49,92 @@ text-shadow:0 3px 0 #123,3px 0 0 #123,-3px 0 0 #123,0 -3px 0 #123,3px 3px 0 #123
 .iconrow{display:flex;gap:14px;margin-top:12px}
 .iconrow span{width:54px;height:54px;border-radius:16px;border:3px solid #fff;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 5px 0 rgba(0,0,0,.35)}
 #toast{position:fixed;top:22%;left:50%;transform:translateX(-50%);z-index:7;font-size:clamp(24px,7vw,38px);font-weight:800;color:#ffe14d;text-shadow:0 3px 0 #b45309,0 6px 18px rgba(0,0,0,.5);opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+
+/* ===== v12 menu ala Subway Surfers, huruf lembut membulat ===== */
+#menu{justify-content:flex-start;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px calc(env(safe-area-inset-bottom,0px) + 10px);background-image:linear-gradient(180deg,rgba(8,47,73,.18),rgba(8,47,73,.02) 42%,rgba(8,47,73,.66)),url('assets/poster.jpg?v=12');background-size:cover;background-position:center 28%;overflow:hidden}
+#menu *{font-family:'Fredoka','Baloo 2','Nunito',sans-serif}
+.mtop{width:100%;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;z-index:3}
+.profile{display:flex;align-items:center;gap:8px;background:rgba(12,35,64,.72);border:3px solid rgba(255,255,255,.92);border-radius:22px;padding:5px 12px 6px 5px;box-shadow:0 5px 0 rgba(0,0,0,.28),0 10px 22px rgba(0,0,0,.28);text-align:left}
+.profile img{width:46px;height:46px;border-radius:50%;border:3px solid #ffe14d;background:#fff}
+.profile .pname{font-size:17px;font-weight:700;letter-spacing:.04em;line-height:1;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.profile .plevel{font-size:12px;font-weight:600;color:#a7f3d0;line-height:1.15}
+.xpbar{width:86px;height:9px;border-radius:999px;background:rgba(255,255,255,.28);overflow:hidden;margin-top:3px;box-shadow:inset 0 1px 3px rgba(0,0,0,.4)}
+.xpbar i{display:block;width:68%;height:100%;border-radius:999px;background:linear-gradient(90deg,#4dff6a,#ffe14d)}
+.counters{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.counter{display:flex;align-items:center;gap:6px;background:rgba(12,35,64,.78);border:3px solid rgba(255,255,255,.92);border-radius:999px;padding:3px 4px 3px 10px;font-weight:700;font-size:16px;box-shadow:0 4px 0 rgba(0,0,0,.28);line-height:1}
+.counter img{width:24px;height:24px;border-radius:50%}
+.counter .plus{width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:linear-gradient(180deg,#5df06e,#16a34a);color:#fff;font-weight:700;font-size:18px;line-height:1;box-shadow:0 3px 0 #0d7a36;cursor:pointer}
+.gtitle{margin-top:1.2vh;font-size:clamp(54px,16vw,96px);line-height:.9;font-weight:700;letter-spacing:.015em;transform:rotate(-2deg);color:#fff;-webkit-text-stroke:0;
+text-shadow:0 3px 0 #0e7490,0 6px 0 #155e75,0 10px 0 rgba(13,122,54,.9),0 16px 30px rgba(0,0,0,.5)}
+.gtitle .y{color:#ffe14d}.gtitle .g{color:#4dff6a}
+.tagline{margin-top:8px;font-size:clamp(17px,5.2vw,26px);font-weight:600;color:#fef9c3;text-shadow:0 2px 0 #92400e,0 5px 14px rgba(0,0,0,.55)}
+.mstage{position:relative;width:100%;flex:1;min-height:180px;display:flex;align-items:flex-end;justify-content:center}
+.heroimg{height:min(34vh,300px);margin:0;filter:drop-shadow(0 16px 18px rgba(0,0,0,.5));animation:herobob 1.15s ease-in-out infinite alternate;z-index:1}
+.sidebtns{position:absolute;top:8%;display:flex;flex-direction:column;gap:12px;z-index:2}
+.sidebtns.left{left:0}.sidebtns.right{right:0}
+.sidebtn{width:62px;border:none;background:none;color:#fff;cursor:pointer;font-weight:600;font-size:12.5px;text-shadow:0 2px 0 rgba(0,0,0,.45);padding:0}
+.sidebtn .ico{display:flex;align-items:center;justify-content:center;width:56px;height:56px;margin:0 auto 3px;border-radius:20px;border:3px solid #fff;font-size:27px;box-shadow:0 5px 0 rgba(0,0,0,.32),0 10px 18px rgba(0,0,0,.3)}
+.sidebtn:active .ico{transform:translateY(3px)}
+.chips{margin:2px 0 4px;z-index:2}
+.chip{background:rgba(12,35,64,.78);border:2px solid rgba(255,255,255,.9);font-weight:600;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+#menu .bigbtn{font-size:clamp(32px,9.5vw,46px);font-weight:700;letter-spacing:.05em;padding:9px 70px;border-width:4px;border-radius:999px;margin-top:2px;z-index:2;background:linear-gradient(180deg,#86efac,#22c55e 55%,#16a34a);box-shadow:0 7px 0 #0d7a36,0 14px 28px rgba(0,0,0,.42);text-shadow:0 3px 0 rgba(0,0,0,.28)}
+#tag{font-weight:600;font-size:clamp(13px,3.8vw,16px);line-height:1.4}
+.howto{font-weight:600;background:rgba(12,35,64,.72);border:2px solid rgba(255,255,255,.55);border-radius:18px;padding:5px 12px;margin-top:7px}
+.bottomnav{width:min(520px,100%);display:flex;justify-content:space-around;gap:4px;margin-top:10px;background:rgba(12,35,64,.82);border:3px solid rgba(255,255,255,.9);border-radius:26px;padding:7px 6px;box-shadow:0 6px 0 rgba(0,0,0,.3),0 12px 24px rgba(0,0,0,.35);z-index:2}
+.bottomnav button{flex:1;border:none;background:none;color:#dbeafe;font-weight:600;font-size:12.5px;cursor:pointer;padding:2px 0;border-radius:18px}
+.bottomnav button .nico{display:block;font-size:23px;line-height:1.15}
+.bottomnav button.on{background:linear-gradient(180deg,#38bdf8,#0284c7);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+#bestLine{font-weight:600;margin:7px 0 0!important}
+@media (max-height:700px){.heroimg{height:26vh}.gtitle{font-size:clamp(44px,13.5vw,72px)}.howto{display:none}.sidebtn .ico{width:48px;height:48px;font-size:23px}}
 </style></head><body>
 <div id="game"></div>
 <button id="pauseBtn" class="hud">⏸</button>
-<div id="scoreBox" class="hud"><span class="pill"><span id="mult">x1</span> ⭐ <span id="score">0</span></span><br><span class="pill" id="coinPill"><img class="coinIco" src="assets/coin.png?v=7" alt="coin"> <span id="coins">0</span> $STONK</span></div>
+<div id="scoreBox" class="hud"><span class="pill"><span id="mult">x1</span> ⭐ <span id="score">0</span></span><br><span class="pill" id="coinPill"><img class="coinIco" src="assets/coin.png?v=12" alt="coin"> <span id="coins">0</span> $STONK</span></div>
 <div id="lang"><button id="bID" class="on">ID</button><button id="bEN">EN</button></div>
 <div id="power" class="hud"></div><div id="toast"></div>
 <div id="ctrl"><div class="grp"><button data-a="left">⬅</button><button data-a="down">⬇</button></div><div class="grp"><button data-a="up">⬆</button><button data-a="right">➡</button></div></div>
 <a id="wm" href="https://x.com/0xNitaRose" target="_blank" rel="noopener">Dibuat oleh @0xNitaRose · mememan.meme</a>
 <div id="menu" class="overlay">
-<div class="topbar"><span class="pill"><img class="coinIco" src="assets/coin.png?v=7" alt="coin"> $MEMEMAN $0.0<sub>3</sub>39 <span style="color:#4dff6a">▲ +46.75%</span></span><button class="gear" aria-label="settings">⚙️</button></div>
+<div class="mtop">
+ <div class="profile"><img src="assets/coin.png?v=12" alt="Meme Man"><div><div class="pname">MEMEMAN</div><div class="plevel">⭐ LEVEL 7 · $MEMEMAN $0.0<sub>3</sub>39 <span style="color:#4dff6a">▲ +46.75%</span></div><div class="xpbar"><i></i></div></div></div>
+ <div class="counters">
+  <span class="counter"><img src="assets/coin.png?v=12" alt="coin"> 12,450 $STONK <button class="plus" aria-label="add coins">+</button></span>
+  <span class="counter">🔑 3 <button class="plus" aria-label="add keys">+</button></span>
+ </div>
+</div>
 <h1 class="gtitle">MEME<span class="y">MAN</span><br><span class="g">SURFER</span></h1>
 <div class="tagline">Hold $MEMEMAN · Earn $STONK 💙</div>
-<img class="heroimg" src="assets/back.png?v=7" alt="Meme Man">
+<div class="mstage">
+ <div class="sidebtns left">
+  <button class="sidebtn"><span class="ico" style="background:linear-gradient(180deg,#fda4af,#e11d48)">🎉</span><span id="mEvent">Event</span></button>
+  <button class="sidebtn"><span class="ico" style="background:linear-gradient(180deg,#fcd34d,#f59e0b)">🎯</span><span id="mMission">Misi</span></button>
+  <button class="sidebtn"><span class="ico" style="background:linear-gradient(180deg,#c4b5fd,#7c3aed)">🎁</span><span id="mGift">Hadiah</span></button>
+ </div>
+ <img class="heroimg" src="assets/stand.png?v=12" alt="Meme Man">
+ <div class="sidebtns right">
+  <button class="sidebtn"><span class="ico" style="background:linear-gradient(180deg,#7dd3fc,#0284c7)">🛒</span><span id="mShop">Toko</span></button>
+  <button class="sidebtn"><span class="ico" style="background:linear-gradient(180deg,#6ee7b7,#059669)">🧢</span><span id="mChar">Karakter</span></button>
+  <button class="sidebtn"><span class="ico" style="background:linear-gradient(180deg,#fda4af,#db2777)">🛹</span><span id="mBoard">Board</span></button>
+ </div>
+</div>
 <div class="chips"><span class="chip"><b>2014</b> A head appears</span><span class="chip"><b>2017</b> He gets a finance job</span><span class="chip"><b>2026</b> Enter stonkfun</span></div>
 <button class="bigbtn" id="startBtn">▶ MAIN</button>
-<p id="tag" style="margin:8px 0 0"></p>
-<div class="howto">🛒 How to buy: 1️⃣ Get a Solana wallet · 2️⃣ Add SOL · 3️⃣ Swap for $MEMEMAN<br>mememan.meme</div>
-<div class="iconrow"><span style="background:linear-gradient(180deg,#ffb020,#f76707)">🏆</span><span style="background:linear-gradient(180deg,#4dabf7,#1971c2)">🛒</span><span style="background:linear-gradient(180deg,#b197fc,#7048e8)">🎁</span><span style="background:linear-gradient(180deg,#63e6be,#0ca678)">📈</span></div>
-<p id="bestLine" style="margin-top:8px"></p></div>
+<p id="tag" style="margin:7px 0 0"></p>
+<div class="howto">🛒 How to buy: 1️⃣ Get a Solana wallet · 2️⃣ Add SOL · 3️⃣ Swap for $MEMEMAN · mememan.meme</div>
+<p id="bestLine"></p>
+<nav class="bottomnav">
+ <button class="on"><span class="nico">🏠</span><span id="nHome">Beranda</span></button>
+ <button><span class="nico">🎯</span><span id="nMission">Misi</span></button>
+ <button><span class="nico">🛒</span><span id="nShop">Toko</span></button>
+ <button><span class="nico">🧢</span><span id="nChar">Karakter</span></button>
+</nav>
+</div>
 <div id="over" class="overlay"><h1 id="overTitle">KETABRAK! 💥</h1><p id="overStats"></p><button class="bigbtn" id="againBtn">↻ MAIN LAGI</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 'use strict';
-var L={id:{play:'▶ MAIN',again:'↻ MAIN LAGI',tag:'Lari! Hindari kereta, kumpulkan $STONK 🪙<br>Geser ⬅➡ jalur · ⬆ lompat · ⬇ berguling',best:'Skor terbaik',over:'KETABRAK! 💥',score:'Skor',coins:'koin $STONK',dist:'jarak',wm:'Dibuat oleh @0xNitaRose · mememan.meme',fail:'Gagal memuat 3D. Periksa koneksi lalu refresh.'},
-en:{play:'▶ PLAY',again:'↻ PLAY AGAIN',tag:'Run! Dodge trains, collect $STONK 🪙<br>Swipe ⬅➡ lanes · ⬆ jump · ⬇ roll',best:'Best score',over:'CRASHED! 💥',score:'Score',coins:'$STONK coins',dist:'distance',wm:'Made by @0xNitaRose · mememan.meme',fail:'Failed to load 3D. Check connection and refresh.'}};
+var L={id:{play:'▶ MAIN',again:'↻ MAIN LAGI',tag:'Lari! Hindari kereta, kumpulkan $STONK 🪙<br>Geser ⬅➡ jalur · ⬆ lompat · ⬇ berguling',best:'Skor terbaik',over:'KETABRAK! 💥',score:'Skor',coins:'koin $STONK',dist:'jarak',wm:'Dibuat oleh @0xNitaRose · mememan.meme',fail:'Gagal memuat 3D. Periksa koneksi lalu refresh.',event:'Event',mission:'Misi',gift:'Hadiah',shop:'Toko',char:'Karakter',board:'Board',home:'Beranda'},
+en:{play:'▶ PLAY',again:'↻ PLAY AGAIN',tag:'Run! Dodge trains, collect $STONK 🪙<br>Swipe ⬅➡ lanes · ⬆ jump · ⬇ roll',best:'Best score',over:'CRASHED! 💥',score:'Score',coins:'$STONK coins',dist:'distance',wm:'Made by @0xNitaRose · mememan.meme',fail:'Failed to load 3D. Check connection and refresh.',event:'Event',mission:'Missions',gift:'Gifts',shop:'Shop',char:'Characters',board:'Boards',home:'Home'}};
 var lang=localStorage.getItem('mm_lang')||'id';
 function T(k){return L[lang][k]}
 var LANES=[-2.3,0,2.3];
@@ -82,6 +143,7 @@ var best=+localStorage.getItem('mm_best')||0;
 function applyLang(){document.getElementById('startBtn').textContent=T('play');document.getElementById('againBtn').textContent=T('again');
 document.getElementById('tag').innerHTML=T('tag');document.getElementById('wm').textContent=T('wm');
 document.getElementById('bestLine').textContent=best?('⭐ '+T('best')+': '+best):'';
+['mEvent:event','mMission:mission','mGift:gift','mShop:shop','mChar:char','mBoard:board','nHome:home','nMission:mission','nShop:shop','nChar:char'].forEach(function(p){var a=p.split(':');var el=document.getElementById(a[0]);if(el)el.textContent=T(a[1])});
 document.getElementById('bID').className=lang=='id'?'on':'';document.getElementById('bEN').className=lang=='en'?'on':'';}
 document.getElementById('bID').onclick=function(){lang='id';localStorage.setItem('mm_lang',lang);applyLang()};
 document.getElementById('bEN').onclick=function(){lang='en';localStorage.setItem('mm_lang',lang);applyLang()};
@@ -147,7 +209,7 @@ function makeArch(txt){var g=new THREE.Group();
  p.position.set(0,6.2,.28);g.add(p);return g}
 for(var i=0;i<5;i++){var a=makeArch(SIGNS[i%SIGNS.length]);a.position.z=-20-i*34;scene.add(a);arches.push(a)}
 // player sprite (from behind)
-var laneFrom=0,laneTo=0,laneT=1,camX=0,camY=5.4;var texA=new THREE.TextureLoader().load('assets/back1.png?v=7');var texB=new THREE.TextureLoader().load('assets/back2.png?v=7');var tex=texA;var frameT=0,frameFlip=false,anticip=0,landT=0,prevX=0;var dust=[];
+var laneFrom=0,laneTo=0,laneT=1,camX=0,camY=5.4;var texA=new THREE.TextureLoader().load('assets/back1.png?v=12');var texB=new THREE.TextureLoader().load('assets/back2.png?v=12');var tex=texA;var frameT=0,frameFlip=false,anticip=0,landT=0,prevX=0;var dust=[];
 var player=new THREE.Mesh(new THREE.PlaneGeometry(2.15,2.9),new THREE.MeshBasicMaterial({map:tex,transparent:true,alphaTest:.08}));
 player.position.set(0,1.45,0);scene.add(player);
 var shadow=new THREE.Mesh(new THREE.CircleGeometry(.75,20),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.32}));
@@ -180,7 +242,7 @@ function makeRamp(lane){var g=new THREE.Group();var geo=new THREE.BufferGeometry
  geo.setAttribute('position',new THREE.BufferAttribute(v,3));geo.computeVertexNormals();
  var m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:0x12b5a5,side:THREE.DoubleSide}));m.castShadow=true;g.add(m);
  g.position.x=LANES[lane];return{mesh:g,lane:lane,len:4.4,type:'ramp'}}
-var coinTex=new THREE.TextureLoader().load('assets/coin.png?v=7');
+var coinTex=new THREE.TextureLoader().load('assets/coin.png?v=12');
 var coinFaceGeo=new THREE.CircleGeometry(.46,28);
 var coinFaceMat=new THREE.MeshBasicMaterial({map:coinTex,transparent:true,side:THREE.DoubleSide});
 var coinRimGeo=new THREE.TorusGeometry(.46,.075,10,28);
@@ -215,7 +277,7 @@ function start(){reset();S.mode='play';document.getElementById('menu').style.dis
 function gameOver(){if(S.shield>0){S.shield=0;toast('🛡️');obstacles=obstacles.filter(function(o){if(Math.abs(o.mesh.position.z)<7){scene.remove(o.mesh);return false}return true});return}
  S.mode='over';var sc=Math.floor(S.score);if(sc>best){best=sc;localStorage.setItem('mm_best',best)}
  document.getElementById('overTitle').textContent=T('over');
- document.getElementById('overStats').innerHTML='⭐ '+T('score')+': <b>'+sc+'</b> · <img class="coinIco" src="assets/coin.png?v=7"> '+S.coins+' '+T('coins')+' · 📏 '+Math.floor(S.dist)+'m<br>⭐ '+T('best')+': '+best;
+ document.getElementById('overStats').innerHTML='⭐ '+T('score')+': <b>'+sc+'</b> · <img class="coinIco" src="assets/coin.png?v=12"> '+S.coins+' '+T('coins')+' · 📏 '+Math.floor(S.dist)+'m<br>⭐ '+T('best')+': '+best;
  document.getElementById('over').style.display='flex';applyLang()}
 function updateHUD(){document.getElementById('score').textContent=Math.floor(S.score);
  document.getElementById('coins').textContent=S.coins;document.getElementById('mult').textContent='x'+S.mult;
